@@ -623,40 +623,40 @@ window.NBA_ANALYSIS = {
         },
         "IND@CHI": {
           result: "",
-          pick: "CHI 大 118.5",
-          odds: "1.905",
+          pick: "IND +1.5",
+          odds: "1.915",
           reasons: [
-            ["節奏快", "CHI 排第 2（101.5），IND 排第 4（100.5）。"],
-            ["CHI 近期得分", "CHI 近 10 場場均得 120.2 分，近 5 場 121 分。"],
-            ["IND 失分多＋背靠背", "IND 近 5 場場均失 118.2 分，今天又是背靠背。三季回測裡，對手背靠背時大約多得 1.2 分。"]
+            ["CHI 主場差", "CHI 主場 2-6，比客場 4-6 還差。IND 客場 3-6。"],
+            ["CHI 防守漏", "CHI 整季場均失 122.6 分，防守效率 119.4。整季淨勝分 CHI −6.2，比 IND 的 −4.4 還差。"],
+            ["CHI 常打接近比賽", "CHI 近 10 場有 5 場分差在 6 分以內（−6、−5、−4、−6、+2）。IND 輸 1 分也算過。"]
           ],
-          counter: "CHI 整季場均只有 116.4 分，而且 Powell、C. Wilson 確定缺陣。網站上的 CHI 數據還包含他們兩人有上場的比賽。",
+          counter: "IND 近 5 場 1-4，場均 108.2 : 118.2，淨勝分 −10.0。昨天主場 87-111 輸 PHI 24 分，今天又是背靠背。CHI 近 5 場 3-2，近 10 場淨勝分 +3.3，IND 是 −5.7。",
           en: {
-            pick: "CHI Over 118.5",
+            pick: "IND +1.5",
             reasons: [
-              ["Fast pace", "CHI ranks 2nd (101.5), IND 4th (100.5)."],
-              ["CHI's recent scoring", "CHI averaged 120.2 points over the last 10 and 121 over the last 5."],
-              ["IND gives up points + back-to-back", "IND allowed 118.2 per game over the last 5 and is on a back-to-back today. In a three-season backtest, teams scored about 1.2 more points when the opponent was on a back-to-back."]
+              ["CHI is poor at home", "CHI is 2-6 at home, even worse than its 4-6 on the road. IND is 3-6 on the road."],
+              ["CHI's leaky defense", "CHI allows 122.6 per game this season with a 119.4 defensive rating. Season net margin: CHI −6.2, worse than IND's −4.4."],
+              ["CHI plays lots of close games", "5 of CHI's last 10 were decided by 6 points or fewer (−6, −5, −4, −6, +2). IND covers even if it loses by 1."]
             ],
-            counter: "CHI averages only 116.4 this season, and Powell and C. Wilson are ruled out. The site's CHI numbers still include games the two of them played."
+            counter: "IND is 1-4 over the last 5, 108.2 : 118.2 per game, a −10.0 net margin. It lost at home to PHI 87-111 yesterday, by 24, and is on a back-to-back today. CHI is 3-2 over the last 5 and +3.3 net over the last 10; IND is −5.7."
           }
         },
         "OKC@MIL": {
           result: "",
-          pick: "MIL +11.5",
-          odds: "1.93",
+          pick: "MIL +12.5",
+          odds: "1.895",
           reasons: [
             ["OKC 近況差", "OKC 近 5 場 1-4，目前 3 連敗，客場 4-7。"],
-            ["OKC 贏不多", "OKC 近 5 場只贏過一場，而且只贏 6 分，沒有一場贏超過 11.5。這場 Holmgren、Jalen Williams、Mara 都確定缺陣。"],
-            ["MIL 輸得不多", "MIL 近 5 場分差是 −10、−3、+5、−7、−15，有 4 場在 11.5 分以內。"]
+            ["OKC 贏不多", "OKC 近 5 場只贏過一場，而且只贏 6 分，沒有一場贏超過 12.5。這場 Holmgren、Jalen Williams、Mara 都確定缺陣。"],
+            ["MIL 輸得不多", "MIL 近 5 場分差是 −10、−3、+5、−7、−15，有 4 場在 12.5 分以內。"]
           ],
           counter: "MIL 2-18，主場 1-9，近 10 場 1-9，防守排第 28，場均失 119.8 分。",
           en: {
-            pick: "MIL +11.5",
+            pick: "MIL +12.5",
             reasons: [
               ["OKC's poor form", "OKC is 1-4 over the last 5, has lost 3 straight, and is 4-7 on the road."],
-              ["OKC isn't winning by much", "OKC won only once in the last 5, by just 6, with no win by more than 11.5. Holmgren, Jalen Williams and Mara are all ruled out for this game."],
-              ["MIL isn't losing by much", "MIL's last 5 margins are −10, −3, +5, −7, −15: 4 of them within 11.5."]
+              ["OKC isn't winning by much", "OKC won only once in the last 5, by just 6, with no win by more than 12.5. Holmgren, Jalen Williams and Mara are all ruled out for this game."],
+              ["MIL isn't losing by much", "MIL's last 5 margins are −10, −3, +5, −7, −15: 4 of them within 12.5."]
             ],
             counter: "MIL is 2-18, 1-9 at home and 1-9 over the last 10, with the 28th-ranked defense, allowing 119.8 per game."
           }
