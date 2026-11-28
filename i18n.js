@@ -340,9 +340,9 @@
     [/每天（(\d+) 個比賽日）/, "By day ($1 game days)"],
     [/單隊平均誤差\s*([\d.]+)\s*分/, "average error per team score: $1 points"],
     [/說點什麼吧（匿名，最多\s*(\d+)\s*字）/, "Say something (anonymous, max $1 characters)"],
-    [/定案後（台灣 ([\d\/]+) 起）\s*(\d+ \/ \d+)/, "Since the rules were fixed (from $1 Taiwan time): $2"],
+    [/定案後（台灣 ([\d\/]+) 起）\s*(\d+\s\/\s\d+)/, "Since the rules were fixed (from $1 Taiwan time): $2"],
     [/其中 (\d+) 場的傷病扣分是事後回補/, "$1 of these had injury adjustments added after the fact"],
-    [/不含這些場次 (\d+ \/ \d+)（([^）]+)）/, "Without them: $1 ($2)"],
+    [/不含這些場次 (\d+\s\/\s\d+)（([^）]+)）/, "Without them: $1 ($2)"],
     [/([\d\/]+~[\d\/]+) 比賽在([\d\/]+)賽後更新納入傷病/, "Games $1 were re-predicted after $2 with injuries factored in"]
   ];
   // 詞組表套完之後，剩下的「數字＋單位」
@@ -408,11 +408,14 @@
     return !el || !el.closest || !!el.closest(skipSel);
   }
   var SHORT_CONF = { "低信心": "Low conf.", "中信心": "Med. conf.", "高信心": "High conf." };  // 卡片右下角空間小，用縮寫（不然會和勝率條下面的小字重疊）
+  var TABLE_CONF = { "低信心": "Low", "中信心": "Medium", "高信心": "High" };  // 準確率表的欄名已經是 Confidence，格子裡不用再寫一次
   function doText(n) {
     var v = n.nodeValue;
     if (!HAN.test(v) || skip(n)) return;
     var sc = SHORT_CONF[v.trim()];
     if (sc && n.parentNode.closest && n.parentNode.closest(".gm-conf-c")) { n.nodeValue = sc; return; }
+    var tc = TABLE_CONF[v.trim()];
+    if (tc && n.parentNode.closest && n.parentNode.closest(".acc-table")) { n.nodeValue = tc; return; }
     if (v.trim() === "預測" && n.parentNode.closest && n.parentNode.closest(".gm-final")) { n.nodeValue = "Pred."; return; }  // 兩個比分中間很窄，用縮寫
     var t = translate(v, n.parentNode && n.parentNode.nodeName);
     // 手機上隊名欄很窄：最長的 Timberwolves 在 Timber / wolves 中間給一個可以換行的位置（零寬空格，看不到）

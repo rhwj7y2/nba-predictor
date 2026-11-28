@@ -303,7 +303,7 @@
     });
     var range = past.length > 1 ? past[past.length - 1].label + "～" + past[0].label : past[0].label;
     return '<div class="h2h-total">統計三季（' + range + '）<br><span class="nw">' + (w + l ? a.zh + " " + w + " 勝 " + l + " 敗" : "沒有交手") + "</span>" +
-      (w + l ? '<br><span class="nw">平均比分 ' + a.zh + " " + f1(sa / (w + l)) + " : " + f1(sh / (w + l)) + " " + h.zh + "</span>" : "") + "</div>";
+      (w + l ? '<br><span class="nw">平均比分 ' + a.zh + " " + f1(sa / (w + l)) + "\u00a0:\u00a0" + f1(sh / (w + l)) + " " + h.zh + "</span>" : "") + "</div>";
   }
   function drawH2h(a, h) {
     var box = $("h2h"), src = h2hSources();
@@ -1147,7 +1147,7 @@
     var d = x.details || {};
     var pid = athleteId(x);
     var ps = pid ? playerStat(pid) : null;
-    var stat = ps ? '<div class="inj-stat">得分 ' + f1(ps.pts) + " / 籃板 " + f1(ps.reb) + " / 助攻 " + f1(ps.ast) + " / " + sgn(ps.pm) +
+    var stat = ps ? '<div class="inj-stat">得分 ' + f1(ps.pts) + " / 籃板 " + f1(ps.reb) + " / 助攻 " + f1(ps.ast) + "\u00a0/\u00a0" + sgn(ps.pm) +
       ' <span class="inj-gp">（' + ps.gp + " 場）</span></div>" : "";  // 名單只留場均上場超過 INJ_MIN_MIN 分鐘的人（見 injSorted），所以每位都有場均數據
     var place = (d.side === "Left" ? "左" : d.side === "Right" ? "右" : "") + (INJ_PART[d.type] || d.type || "");
     var kind = d.detail && d.detail !== "Not Specified" ? (INJ_KIND[d.detail] || d.detail) : "";
@@ -1719,11 +1719,12 @@
     if (!x) { card.hidden = true; return; }
     var isEn = window.NBA_LANG === "en", t = (isEn && x.en) || x;
     var L = isEn ? ["Pick", "Result", "Why", "Counterpoint"] : ["選擇", "結果", "原因", "反向"];
+    var body = function (s) { return esc(s).replace(/\d+(\.\d+)?%?(\s?[:\/-]\s?\d+(\.\d+)?%?)+/g, '<span class="an-num">$&</span>'); };  // 比分、戰績這類一組數字不拆行
     var html = '<div class="an" translate="no">' +
       '<div class="an-pick"><div class="an-main"><span class="an-label">' + L[0] + '</span><b class="an-pick-text">' + esc(t.pick) + "</b></div>" +
       '<div class="an-res"><span class="an-label">' + L[1] + '</span><span class="an-res-mark">' + esc(x.result || "—") + "</span></div></div>" +
-      '<div class="an-h">' + L[2] + '</div><ol class="an-reasons">' + t.reasons.map(function (r) { return "<li><b>" + esc(r[0]) + "</b>" + esc(r[1]) + "</li>"; }).join("") + "</ol>" +
-      (t.counter ? '<div class="an-counter"><b>' + L[3] + "</b>" + esc(t.counter) + "</div>" : "") +
+      '<div class="an-h">' + L[2] + '</div><ol class="an-reasons">' + t.reasons.map(function (r) { return "<li><b>" + esc(r[0]) + "</b>" + body(r[1]) + "</li>"; }).join("") + "</ol>" +
+      (t.counter ? '<div class="an-counter"><b>' + L[3] + "</b>" + body(t.counter) + "</div>" : "") +
       "</div>";
     card.innerHTML = foldHtml("analysis", iconTitle("📝", "賽前分析"), html);
     card.hidden = false;
@@ -1905,7 +1906,7 @@
 
   function drawHomeStats() {
     var s = accuracyRows();
-    $("home-stats-sub").textContent = s.length ? "猜對 " + s.filter(function (r) { return r.ok; }).length + " / " + s.length : "";
+    $("home-stats-sub").textContent = s.length ? "猜對 " + frac(s.filter(function (r) { return r.ok; }).length, s.length) : "";
   }
 
   // ---------- 排名：東區 / 西區，勝率高到低；勝差 = 和第一名相差幾場；近況 = 目前連勝（W）或連敗（L） ----------
@@ -2044,13 +2045,15 @@
   }
 
   function pct(a, b) { return b ? (a * 100 / b).toFixed(1) + "%" : "—"; }
+  // 「31 / 57」用不斷行空格接起來，窄螢幕才不會把一組數字拆成兩行
+  function frac(a, b) { return a + "\u00a0/\u00a0" + b; }
 
   // 傷病扣分是事後回補的場次（用「事後誰沒上場」補算，不是真的賽前預測）：寫出有幾場，並另外算不含它們的成績
   function retroNote(rows) {
     var real = rows.filter(function (r) { return !r.bf; });
     if (real.length === rows.length) return "";
     var ok = real.filter(function (r) { return r.ok; }).length;
-    return "<br>其中 " + (rows.length - real.length) + " 場的傷病扣分是事後回補<br>不含這些場次 " + ok + " / " + real.length + "（" + pct(ok, real.length) + "）";
+    return "<br>其中 " + (rows.length - real.length) + " 場的傷病扣分是事後回補<br>不含這些場次 " + frac(ok, real.length) + "（" + pct(ok, real.length) + "）";
   }
 
   // 🚨 有機會倒打的勝率：受讓隊直接贏球才算成功。
@@ -2084,27 +2087,27 @@
     order.sort();
 
     var html = '<div class="card acc-big"><div class="acc-label">賽前預測猜對勝負</div>' +
-      '<div class="acc-num">' + right + " / " + rows.length + "<small>" + pct(right, rows.length) + "</small></div>" +
-      '<p class="acc-note">三季回測 ' + BACKTEST.all + "（2503 / 3643）<br>台灣 " + Number(order[0].slice(5, 7)) + "/" + Number(order[0].slice(8)) + "起，統計 " + rows.length + " 場" + retroNote(rows) + "</p></div>";
+      '<div class="acc-num">' + frac(right, rows.length) + "<small>" + pct(right, rows.length) + "</small></div>" +
+      '<p class="acc-note">三季回測 ' + BACKTEST.all + "（" + frac(2503, 3643) + "）<br>台灣 " + Number(order[0].slice(5, 7)) + "/" + Number(order[0].slice(8)) + "起，統計 " + rows.length + " 場" + retroNote(rows) + "</p></div>";
 
     // 每天的明細會越來越長（每個比賽日一列），預設收起來，點開才看
     html += '<details class="card acc-details"><summary>每天（' + order.length + ' 個比賽日）</summary><table class="acc-table"><thead><tr><th>日期（台灣）</th><th>猜對</th><th>準確率</th></tr></thead><tbody>' +
-      order.map(function (d) { return "<tr><td>" + fmtDate(d) + "</td><td>" + days[d][0] + " / " + days[d][1] + "</td><td>" + pct(days[d][0], days[d][1]) + "</td></tr>"; }).join("") +
-      "</tbody><tfoot><tr><td>合計</td><td>" + right + " / " + rows.length + "</td><td>" + pct(right, rows.length) + "</td></tr></tfoot></table></details>";
+      order.map(function (d) { return "<tr><td>" + fmtDate(d) + "</td><td>" + frac(days[d][0], days[d][1]) + "</td><td>" + pct(days[d][0], days[d][1]) + "</td></tr>"; }).join("") +
+      "</tbody><tfoot><tr><td>合計</td><td>" + frac(right, rows.length) + "</td><td>" + pct(right, rows.length) + "</td></tr></tfoot></table></details>";
 
     html += '<div class="card"><h2>依信心</h2><table class="acc-table"><thead><tr><th>信心</th><th>猜對</th><th>準確率</th><th>三季回測</th></tr></thead><tbody>' +
       [["low", "低信心"], ["mid", "中信心"], ["high", "高信心"]].map(function (x) {
         var sub = rows.filter(function (r) { return r.lvl === x[0]; });
         var ok = sub.filter(function (r) { return r.ok; }).length;
-        return '<tr><td><span class="conf conf-' + x[0] + '">' + x[1] + "</span></td><td>" + ok + " / " + sub.length + "</td><td>" + pct(ok, sub.length) +
+        return '<tr><td><span class="conf conf-' + x[0] + '">' + x[1] + "</span></td><td>" + frac(ok, sub.length) + "</td><td>" + pct(ok, sub.length) +
           '</td><td class="muted">' + BACKTEST[x[0]] + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
     var up = upsetRecord();
     html += '<div class="card acc-big"><div class="acc-label">' + iconTitle("🚨", "有機會倒打勝率") + "</div>" +
-      '<div class="acc-num">' + up.win + " / " + up.n + "<small>" + pct(up.win, up.n) + "</small></div>" +
-      '<p class="acc-note">三季回測 ' + pct(UPSET.win, UPSET.n) + "（" + UPSET.win + " / " + UPSET.n + "）<br>定規則時看過這三季（樣本內）<br>定案後（台灣 " + md(UPSET.oos) + " 起）" +
-      up.oosWin + " / " + up.oosN + "<br>受讓隊直接贏球才算</p></div>";
+      '<div class="acc-num">' + frac(up.win, up.n) + "<small>" + pct(up.win, up.n) + "</small></div>" +
+      '<p class="acc-note">三季回測 ' + pct(UPSET.win, UPSET.n) + "（" + frac(UPSET.win, UPSET.n) + "）<br>定規則時看過這三季（樣本內）<br>定案後（台灣 " + md(UPSET.oos) + " 起）" +
+      frac(up.oosWin, up.oosN) + "<br>受讓隊直接贏球才算</p></div>";
 
     // 警語（2026-11-22 使用者拿掉「各個玩法準確率」那張表，改成這句）：預測分數對盤口的命中率三季回測都在 50% 上下，別拿來賭
     var mae = teamScoreMae();

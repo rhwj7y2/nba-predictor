@@ -930,5 +930,6 @@ td:first-child, th:first-child { text-align: left; }
 .an-reasons li { counter-increment: an; position: relative; padding-left: 34px; font-size: .94rem; }
 .an-reasons li::before { content: counter(an); position: absolute; left: 0; top: 2px; display: flex; align-items: center; justify-content: center; width: 23px; height: 23px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-size: .78rem; font-weight: 800; }
 .an-reasons b { display: block; }
+.an-num { display: inline-block; }  /* 一組數字（116-96）整組換行；太長（連續好幾組總分）時還是能在裡面折行 */
 .an-counter { margin-top: 16px; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; font-size: .94rem; }
 .an-counter b { display: block; color: var(--bad); }
