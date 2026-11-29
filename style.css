@@ -665,6 +665,8 @@ a.game:hover { border-color: var(--accent); }
 }
 .game-pred .gm-wp { margin-top: 9px; }
 .gm-conf-c { position: absolute; right: 0; bottom: 0; font-size: .85rem; line-height: 1.2; }  /* 信心：卡片右下角 */
+.gm-an-c { position: absolute; left: 0; bottom: 0; font-size: 1rem; line-height: 1.2; }  /* 有賽前分析：卡片左下角的 📝 */
+.game-pred:not(:has(.gm-wp)) .gm-an-c { position: static; display: block; margin-top: 4px; text-align: left; }  /* 沒有勝率條（只有一行字或沒有字）：自己一行，才不會疊在字上 */
 .gm-upset { margin-right: 4px; cursor: help; }  /* 🚨 = 有機會倒打，放在信心字樣前面 */
 @media (max-width: 360px) { .gm-upset { margin-right: 1px; font-size: .7rem; } }  /* 很窄的手機（英文版）：圖示縮小，才不會貼到勝率條下面的小字 */
 .gm-conf-mid { position: relative; display: inline-block; }  /* 首頁卡片：信心字樣在正中間（有沒有 🚨 都一樣） */

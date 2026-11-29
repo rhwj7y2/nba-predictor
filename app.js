@@ -1502,6 +1502,8 @@
       }
     }
 
+    if (analysisOf(g)) line += '<span class="gm-an-c" role="img" aria-label="賽前分析" title="賽前分析">📝</span>';  // 有寫分析的比賽：卡片左下角放 📝（和右下角的信心對稱）
+
     // 已完賽、有賽前預測：最上面一列 = 有標籤（NBA 盃小組賽等）= 左邊標籤、右邊預測正確/失敗；沒標籤 = 預測正確/失敗置中；其他卡片標籤照舊置中
     var head = g.s === "F" && a && h && pi
       ? '<div class="gm-head' + (tags ? "" : " solo") + '"><div class="gm-head-l">' + tags + '</div><span class="gm-res ' + (pi.ok1 ? "ok" : "bad") + '">' + (pi.ok1 ? "預測正確" : "預測失敗") + '</span></div>'
@@ -1745,11 +1747,16 @@
     tick();
   }
 
-  // 賽前分析卡片：內容在 analysis.js（我的手寫紀錄），依「台灣日期」和「客隊@主隊」找這一場
+  // analysis.js（我的手寫紀錄）裡這一場的分析，依「台灣日期」和「客隊@主隊」找；沒寫就沒有
+  function analysisOf(g) {
+    var data = window.NBA_ANALYSIS, day = g && data && data.days[g.d];
+    return day && day.games[g.a + "@" + g.h];
+  }
+
+  // 賽前分析卡片：內容是上面找到的那一場
   // 英文版用那一場的 en（沒寫 en 就顯示中文原文）；translate="no" = 不讓 i18n.js 再翻一次
   function showAnalysis(g) {
-    var card = $("analysis-card"), data = window.NBA_ANALYSIS;
-    var day = g && data && data.days[g.d], x = day && day.games[g.a + "@" + g.h];
+    var card = $("analysis-card"), x = analysisOf(g);
     stopAnalysisPoll();
     if (!x) { card.hidden = true; return; }
     var mark = gradePick(withLive(g), x.pick);
