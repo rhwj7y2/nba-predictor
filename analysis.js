@@ -1,14 +1,14 @@
 // 我的賽前分析（手寫紀錄，從 Notion 複製；網站不會自動同步，Notion 改了要重新複製）。
 // 比賽頁在「留言」上面多一張「📝 賽前分析」卡片（預設收起），只有這裡有寫到的場次才出現。
 // days["台灣日期"] = { games: { "客隊@主隊"（網站用的縮寫）: 那一場 } }
-// 每場：result = 結果（還沒開獎留空）、pick = 選擇、odds = 賠率（只留紀錄，網站不顯示）、reasons = [[粗體小標, 內文], ...]、counter = 反向
+// 結果不用寫：比賽打完後網站用最終比分自動判定（app.js 的 gradePick），pick 要照這些寫法：總分大 231.5 / PHI 小 120.5 / NYK 不讓分 / MEM +6.5
+// 每場：pick = 選擇、odds = 賠率（只留紀錄，網站不顯示）、reasons = [[粗體小標, 內文], ...]、counter = 反向
 // en = 英文版的 pick / reasons / counter（網站切到 EN 時顯示；沒寫 en 的場次，英文版會顯示中文原文）
 window.NBA_ANALYSIS = {
   days: {
     "2026-11-22": {
       games: {
         "MIL@PHI": {
-          result: "❌",
           pick: "PHI 小 120.5",
           odds: "1.936",
           reasons: [
@@ -26,7 +26,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "POR@NYK": {
-          result: "✅",
           pick: "NYK 不讓分",
           odds: "1.65",
           reasons: [
@@ -44,7 +43,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "MEM@MIN": {
-          result: "❌",
           pick: "MEM +6.5",
           odds: "1.915",
           reasons: [
@@ -62,7 +60,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "LAC@DAL": {
-          result: "✅",
           pick: "DAL −5.5",
           odds: "1.956",
           reasons: [
@@ -80,7 +77,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "BOS@SAC": {
-          result: "❌",
           pick: "BOS −13.5",
           odds: "1.915",
           reasons: [
@@ -102,7 +98,6 @@ window.NBA_ANALYSIS = {
     "2026-11-23": {
       games: {
         "OKC@MIA": {
-          result: "✅",
           pick: "總分大 231.5",
           odds: "1.956",
           reasons: [
@@ -122,7 +117,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "DAL@UTA": {
-          result: "❌",
           pick: "總分小 224.5",
           odds: "1.905",
           reasons: [
@@ -142,7 +136,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "DEN@CHI": {
-          result: "✅",
           pick: "CHI +9.5",
           odds: "1.966",
           reasons: [
@@ -162,7 +155,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "IND@NYK": {
-          result: "✅",
           pick: "NYK −6.5",
           odds: "1.94",
           reasons: [
@@ -182,7 +174,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "BOS@GSW": {
-          result: "❌",
           pick: "BOS −8.5",
           odds: "1.915",
           reasons: [
@@ -206,7 +197,6 @@ window.NBA_ANALYSIS = {
     "2026-11-24": {
       games: {
         "POR@PHI": {
-          result: "✅",
           pick: "PHI 小 117.5",
           odds: "1.89",
           reasons: [
@@ -226,7 +216,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "CLE@CHI": {
-          result: "✅",
           pick: "CHI +8.5",
           odds: "1.93",
           reasons: [
@@ -246,7 +235,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "LAC@HOU": {
-          result: "❌",
           pick: "總分大 223.5",
           odds: "1.905",
           reasons: [
@@ -266,7 +254,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "SAS@SAC": {
-          result: "❌",
           pick: "SAC 小 105.5",
           odds: "1.905",
           reasons: [
@@ -286,7 +273,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "UTA@LAL": {
-          result: "❌",
           pick: "UTA +13.5",
           odds: "1.966",
           reasons: [
@@ -310,7 +296,6 @@ window.NBA_ANALYSIS = {
     "2026-11-25": {
       games: {
         "DET@ORL": {
-          result: "✅",
           pick: "DET 不讓分",
           odds: "1.75",
           reasons: [
@@ -330,7 +315,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "BOS@WAS": {
-          result: "❌",
           pick: "WAS +10.5",
           odds: "1.885",
           reasons: [
@@ -350,7 +334,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "DAL@DEN": {
-          result: "✅",
           pick: "總分小 233.5",
           odds: "1.925",
           reasons: [
@@ -374,7 +357,6 @@ window.NBA_ANALYSIS = {
     "2026-11-26": {
       games: {
         "MIA@PHI": {
-          result: "❌",
           pick: "MIA +1.5",
           odds: "1.915",
           reasons: [
@@ -394,7 +376,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "CLE@NYK": {
-          result: "✅",
           pick: "CLE 小 108.5",
           odds: "1.875",
           reasons: [
@@ -414,7 +395,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "MIN@OKC": {
-          result: "✅",
           pick: "MIN +1.5",
           odds: "1.93",
           reasons: [
@@ -434,7 +414,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "PHX@HOU": {
-          result: "❌",
           pick: "PHX +9.5",
           odds: "1.881",
           reasons: [
@@ -454,7 +433,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "SAS@POR": {
-          result: "❌",
           pick: "SAS −2.5",
           odds: "1.915",
           reasons: [
@@ -478,7 +456,6 @@ window.NBA_ANALYSIS = {
     "2026-11-28": {
       games: {
         "MIA@NYK": {
-          result: "✅",
           pick: "MIA 不讓分",
           odds: "2.379",
           reasons: [
@@ -498,7 +475,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "PHI@IND": {
-          result: "❌",
           pick: "總分大 229.5",
           odds: "1.886",
           reasons: [
@@ -518,7 +494,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "ATL@BOS": {
-          result: "✅",
           pick: "ATL +8.5",
           odds: "1.93",
           reasons: [
@@ -538,7 +513,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "LAL@SAS": {
-          result: "✅",
           pick: "總分小 226.5",
           odds: "1.895",
           reasons: [
@@ -558,7 +532,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "GSW@POR": {
-          result: "✅",
           pick: "POR −9.5",
           odds: "1.915",
           reasons: [
@@ -582,9 +555,8 @@ window.NBA_ANALYSIS = {
     "2026-11-29": {
       games: {
         "ORL@WAS": {
-          result: "",
           pick: "WSH +3.5",
-          odds: "1.977",
+          odds: "1.992",
           reasons: [
             ["交手", "11/23 WSH 主場贏 ORL 116-96，贏了 20 分。"],
             ["ORL 進攻差", "ORL 整季場均只得 107.4 分，近 5 場更低，只有 105.2，進攻效率排第 26。這場 Banchero 確定缺陣。"],
@@ -602,7 +574,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "BKN@CHA": {
-          result: "",
           pick: "總分大 212.5",
           odds: "1.945",
           reasons: [
@@ -622,7 +593,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "IND@CHI": {
-          result: "",
           pick: "IND +1.5",
           odds: "1.915",
           reasons: [
@@ -642,7 +612,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "OKC@MIL": {
-          result: "",
           pick: "MIL +12.5",
           odds: "1.895",
           reasons: [
@@ -662,7 +631,6 @@ window.NBA_ANALYSIS = {
           }
         },
         "PHI@HOU": {
-          result: "",
           pick: "HOU 大 116.5",
           odds: "1.875",
           reasons: [

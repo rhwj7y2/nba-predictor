@@ -1711,23 +1711,61 @@
   }
 
   // 一張留言卡片：標題 + 輸入框 + 留言列表。輸入框只建一次，之後只更新列表，不會因為讀到新留言就把你打到一半的字洗掉
+  // 賽前分析的「結果」不用手填：比賽打完用最終比分自動判定
+  var TEAM_ALIAS = { WSH: "WAS", GS: "GSW", NY: "NYK", SA: "SAS", NO: "NOP", UTAH: "UTA", PHO: "PHX", BRK: "BKN", CHO: "CHA" };  // 手寫時可能用的另一種縮寫
+  // pick = 「選擇」的中文寫法：總分大 231.5 / PHI 小 120.5 / NYK 不讓分 / MEM +6.5。回傳 ✅ / ❌ / ➖（剛好等於盤口）/ ""（還沒打完，或看不懂這種寫法）
+  function gradePick(g, pick) {
+    if (!g || g.s !== "F" || g.as == null) return "";
+    var s = String(pick).trim().replace(/−/g, "-"), m, diff;  // 手寫的減號可能是「−」
+    var pts = function (x) { var k = TEAM_ALIAS[x] || x; return k === g.a ? g.as : k === g.h ? g.hs : null; };
+    if ((m = s.match(/^總分\s*(大|小)\s*(\d+(?:\.\d+)?)$/))) diff = (g.as + g.hs - Number(m[2])) * (m[1] === "大" ? 1 : -1);
+    else if ((m = s.match(/^([A-Z]+)\s*(大|小)\s*(\d+(?:\.\d+)?)$/)) && pts(m[1]) != null) diff = (pts(m[1]) - Number(m[3])) * (m[2] === "大" ? 1 : -1);
+    else if ((m = s.match(/^([A-Z]+)\s*(不讓分|[+-]\d+(?:\.\d+)?)$/)) && pts(m[1]) != null) diff = 2 * pts(m[1]) - g.as - g.hs + (m[2] === "不讓分" ? 0 : Number(m[2]));  // 自己得分 - 對手得分 + 讓分
+    else return "";
+    return diff > 0 ? "✅" : diff < 0 ? "❌" : "➖";
+  }
+
+  // 比賽打完但資料檔還沒更新：開著比賽頁時每 30 秒問一次 ESPN，打完就把結果填上（不用重新整理）
+  var anTimer = null;
+  function stopAnalysisPoll() { if (anTimer) { clearInterval(anTimer); anTimer = null; } }
+  function watchAnalysisResult(g, pick) {
+    var k = g.d + "|" + g.a + "|" + g.h, tip = new Date(g.d + "T" + g.t + ":00+08:00").getTime();
+    var tick = function () {
+      if (document.hidden || Date.now() < tip) return;  // 還沒開打不用問
+      Promise.all([fetchScoreboard(addDays(g.d, -1), 20000), fetchScoreboard(g.d, 20000)]).then(function (days) {
+        var e = pairIndex(days[0].concat(days[1]))[ABBR[g.a] + "|" + ABBR[g.h]], card = $("analysis-card");
+        if (!e || e.status.type.name !== "STATUS_FINAL" || card.getAttribute("data-game") !== k) return;  // 還沒打完，或已經換到別場
+        liveFinals[k] = finalScore(e);
+        var el = card.querySelector(".an-res-mark");
+        if (el) el.textContent = gradePick(withLive(g), pick) || "—";
+        stopAnalysisPoll();
+      }, function () { /* 這次抓不到，30 秒後再試 */ });
+    };
+    anTimer = setInterval(tick, 30000);
+    tick();
+  }
+
   // 賽前分析卡片：內容在 analysis.js（我的手寫紀錄），依「台灣日期」和「客隊@主隊」找這一場
   // 英文版用那一場的 en（沒寫 en 就顯示中文原文）；translate="no" = 不讓 i18n.js 再翻一次
   function showAnalysis(g) {
     var card = $("analysis-card"), data = window.NBA_ANALYSIS;
     var day = g && data && data.days[g.d], x = day && day.games[g.a + "@" + g.h];
+    stopAnalysisPoll();
     if (!x) { card.hidden = true; return; }
+    var mark = gradePick(withLive(g), x.pick);
+    card.setAttribute("data-game", g.d + "|" + g.a + "|" + g.h);
     var isEn = window.NBA_LANG === "en", t = (isEn && x.en) || x;
     var L = isEn ? ["Pick", "Result", "Why", "Counterpoint"] : ["選擇", "結果", "原因", "反向"];
     var body = function (s) { return esc(s).replace(/\d+(\.\d+)?%?(\s?[:\/-]\s?\d+(\.\d+)?%?)+/g, '<span class="an-num">$&</span>'); };  // 比分、戰績這類一組數字不拆行
     var html = '<div class="an" translate="no">' +
       '<div class="an-pick"><div class="an-main"><span class="an-label">' + L[0] + '</span><b class="an-pick-text">' + esc(t.pick) + "</b></div>" +
-      '<div class="an-res"><span class="an-label">' + L[1] + '</span><span class="an-res-mark">' + esc(x.result || "—") + "</span></div></div>" +
+      '<div class="an-res"><span class="an-label">' + L[1] + '</span><span class="an-res-mark">' + (mark || "—") + "</span></div></div>" +
       '<div class="an-h">' + L[2] + '</div><ol class="an-reasons">' + t.reasons.map(function (r) { return "<li><b>" + esc(r[0]) + "</b>" + body(r[1]) + "</li>"; }).join("") + "</ol>" +
       (t.counter ? '<div class="an-counter"><b>' + L[3] + "</b>" + body(t.counter) + "</div>" : "") +
       "</div>";
     card.innerHTML = foldHtml("analysis", iconTitle("📝", "賽前分析"), html);
     card.hidden = false;
+    if (!mark && (g.s === "S" || g.s === "L")) watchAnalysisResult(g, x.pick);
   }
 
   function showComments(g) {
@@ -1856,6 +1894,7 @@
     });
     if (name !== "schedule" && name !== "home") stopLive();  // 離開賽程、首頁就不用再更新即時比分
     if (name !== "home" && name !== "stats") stopFinalsPoll();  // 離開首頁和準確率就不用再看有沒有新打完的比賽
+    if (name !== "matchup") stopAnalysisPoll();  // 離開比賽頁就不用再等這場的結果
     $("tabs").hidden = !hasUpcoming() || name === "home";  // 首頁自己就是選單，不再顯示分頁列
   }
 
