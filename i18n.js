@@ -338,6 +338,7 @@
     [/統計三季（([^）]+)）/, "Last three seasons ($1)"],
     [/第\s*(\d+)\s*節/g, "Q$1"],
     [/每天（(\d+) 個比賽日）/, "By day ($1 game days)"],
+    [/^(\d+) 月（(\d+) 天）$/, function (m, mo, n) { return "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[mo - 1] + " (" + n + (n === "1" ? " day)" : " days)"); }],
     [/單隊平均誤差\s*([\d.]+)\s*分/, "average error per team score: $1 points"],
     [/說點什麼吧（匿名，最多\s*(\d+)\s*字）/, "Say something (anonymous, max $1 characters)"],
     [/定案後（台灣 ([\d\/]+) 起）\s*(\d+\s\/\s\d+)/, "Since the rules were fixed (from $1 Taiwan time): $2"],

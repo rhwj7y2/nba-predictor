@@ -567,7 +567,22 @@ body[data-view="stats"] .foot-warn, body[data-view="matchup"] .foot-warn { displ
 .acc-details summary::after { content: "▾"; color: var(--accent); transition: transform .15s; }
 .acc-details[open] summary::after { transform: rotate(180deg); }
 .acc-details summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
-.acc-details .acc-table { margin-top: 12px; }
+.acc-details .acc-table { table-layout: fixed; }  /* 三欄固定寬，月份小計、每天、合計才會上下對齊 */
+.acc-details .acc-table th:first-child { width: 44%; }
+.acc-details .acc-table th:nth-child(2) { width: 30%; }
+.acc-details .acc-month { margin-top: 8px; }
+.acc-details .acc-month + .acc-month { margin-top: 0; border-top: 1px solid var(--line); }
+.acc-details .acc-month > summary { display: grid; grid-template-columns: 44% 30% 26%; gap: 0; font-size: .92rem; font-variant-numeric: tabular-nums; text-align: center; }
+.acc-details .acc-month > summary::before, .acc-details .acc-month > summary::after { content: none; }
+.acc-month > summary > span { padding: 8px 6px; }
+.acc-month > summary > span:first-child { text-align: left; white-space: nowrap; }
+.acc-month > summary > span:first-child::before { content: "▸ "; color: var(--accent); }
+.acc-month[open] > summary > span:first-child::before { content: "▾ "; }
+.acc-details .acc-total { margin-top: 4px; }
+.acc-total td { width: 26%; }
+.acc-total td:first-child { width: 44%; }
+.acc-total td:nth-child(2) { width: 30%; }
+@media (max-width: 360px) { .acc-details .acc-month > summary { font-size: .85rem; } .acc-month > summary > span { padding-left: 2px; padding-right: 2px; } }  /* 很窄的手機（英文版）：月份名稱才不會貼到旁邊的數字 */
 .acc-table td, .acc-table th { text-align: center; }
 .acc-table td:first-child, .acc-table th:first-child { text-align: left; }
 .acc-table tfoot td { font-weight: 700; border-bottom: 0; border-top: 1px solid var(--line); }

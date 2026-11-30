@@ -2136,10 +2136,21 @@
       '<div class="acc-num">' + frac(right, rows.length) + "<small>" + pct(right, rows.length) + "</small></div>" +
       '<p class="acc-note">三季回測 ' + BACKTEST.all + "（" + frac(2503, 3643) + "）<br>台灣 " + Number(order[0].slice(5, 7)) + "/" + Number(order[0].slice(8)) + "起，統計 " + rows.length + " 場" + retroNote(rows) + "</p></div>";
 
-    // 每天的明細會越來越長（每個比賽日一列），預設收起來，點開才看
-    html += '<details class="card acc-details"><summary>每天（' + order.length + ' 個比賽日）</summary><table class="acc-table"><thead><tr><th>日期（台灣）</th><th>猜對</th><th>準確率</th></tr></thead><tbody>' +
-      order.map(function (d) { return "<tr><td>" + fmtDate(d) + "</td><td>" + frac(days[d][0], days[d][1]) + "</td><td>" + pct(days[d][0], days[d][1]) + "</td></tr>"; }).join("") +
-      "</tbody><tfoot><tr><td>合計</td><td>" + frac(right, rows.length) + "</td><td>" + pct(right, rows.length) + "</td></tr></tfoot></table></details>";
+    // 每天的明細會越來越長（每個比賽日一列）：整塊預設收起來；點開後再依月份分組，過去的月份只剩一列小計，這個月才展開。
+    // data-fold = 開著比賽中每 30 秒重畫時，記住你開了哪幾個
+    var fold = function (id, def) { return ' data-fold="' + id + '"' + ((id in foldOpen ? foldOpen[id] : def) ? " open" : ""); };
+    var months = [], thisMonth = todayTW().slice(0, 7);
+    order.forEach(function (d) { if (months.indexOf(d.slice(0, 7)) < 0) months.push(d.slice(0, 7)); });
+    html += '<details class="card acc-details"' + fold("acc-days", false) + "><summary>每天（" + order.length + " 個比賽日）</summary>" +
+      months.map(function (m) {
+        var ds = order.filter(function (d) { return d.slice(0, 7) === m; }), ok = 0, n = 0;
+        ds.forEach(function (d) { ok += days[d][0]; n += days[d][1]; });
+        return '<details class="acc-month"' + fold("acc-" + m, m === thisMonth) + "><summary><span>" + Number(m.slice(5)) + " 月（" + ds.length + " 天）</span><span>" + frac(ok, n) + "</span><span>" + pct(ok, n) + "</span></summary>" +
+          '<table class="acc-table"><thead><tr><th>日期（台灣）</th><th>猜對</th><th>準確率</th></tr></thead><tbody>' +
+          ds.map(function (d) { return "<tr><td>" + fmtDate(d) + "</td><td>" + frac(days[d][0], days[d][1]) + "</td><td>" + pct(days[d][0], days[d][1]) + "</td></tr>"; }).join("") +
+          "</tbody></table></details>";
+      }).join("") +
+      '<table class="acc-table acc-total"><tfoot><tr><td>合計</td><td>' + frac(right, rows.length) + "</td><td>" + pct(right, rows.length) + "</td></tr></tfoot></table></details>";
 
     html += '<div class="card"><h2>依信心</h2><table class="acc-table"><thead><tr><th>信心</th><th>猜對</th><th>準確率</th><th>三季回測</th></tr></thead><tbody>' +
       [["low", "低信心"], ["mid", "中信心"], ["high", "高信心"]].map(function (x) {
