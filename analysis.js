@@ -676,7 +676,7 @@ window.NBA_ANALYSIS = {
           pick: "SAS −4.5",
           odds: "1.992",
           reasons: [
-            ["實力", "SAS 16-4，實力評分 +8.5，比 BOS 的 +6.3 高。SAS 客場 8-1、主場 8-3。"],
+            ["進攻差距", "近 10 場 ORTG SAS 118.3（聯盟第 6），BOS 只有 114.2（第 18）。整季場均得分 SAS 116.3、BOS 110.9。"],
             ["近況", "SAS 近 10 場 8-2、近 5 場 4-1。BOS 近 5 場 1-4，近 5 場 ORTG 105.7，聯盟最後。"],
             ["SAS 贏得多", "SAS 近 10 場 8 勝裡有 7 場贏 5 分以上（26、5、38、8、12、23、16）。"]
           ],
@@ -684,7 +684,7 @@ window.NBA_ANALYSIS = {
           en: {
             pick: "SAS −4.5",
             reasons: [
-              ["Strength", "SAS is 16-4 with a team rating of +8.5, higher than BOS's +6.3. SAS is 8-1 on the road and 8-3 at home."],
+              ["Offense gap", "Offensive rating over the last 10: SAS 118.3 (6th in the league), BOS only 114.2 (18th). Season scoring average: SAS 116.3, BOS 110.9."],
               ["Recent form", "SAS is 8-2 over the last 10 and 4-1 over the last 5. BOS is 1-4 over the last 5, with a 105.7 offensive rating in that span, last in the league."],
               ["SAS wins by plenty", "7 of SAS's 8 wins in the last 10 were by 5 points or more (26, 5, 38, 8, 12, 23, 16)."]
             ],
@@ -746,6 +746,105 @@ window.NBA_ANALYSIS = {
               ["Head-to-head", "The average over the past three seasons is 118.5 : 115.0 (233.5 total)."]
             ],
             counter: "MIN's defensive rating is 105.8, 1st in the league, allowing just 106.2 per game. Only 4 of MIN's last 10 games had a total over 220.5, and Edwards and Ball are out."
+          }
+        }
+      }
+    },
+    "2026-12-01": {
+      games: {
+        "DEN@DET": {
+          pick: "DEN 大 108.5",
+          odds: "1.875",
+          reasons: [
+            ["DEN 進攻", "整季場均得 115.6 分，比 108.5 高 7 分。近 5 場 ORTG 120.2，聯盟第 2。"],
+            ["DEN 近期得分", "近 10 場有 5 場超過 108.5（123、116、133、151、120）。"],
+            ["DEN 客場得分", "客場 7-3。近 10 場 6 個客場有 4 場得分超過 108.5。"]
+          ],
+          counter: "DET 整季場均只失 106.8 分，近 5 場節奏只有 93.4，很慢。DEN 背靠背，昨天客場只得 105 分輸 TOR。",
+          en: {
+            pick: "DEN Over 108.5",
+            reasons: [
+              ["DEN's offense", "DEN averages 115.6 points this season, 7 more than 108.5. Its offensive rating over the last 5 is 120.2, 2nd in the league."],
+              ["DEN's recent scoring", "DEN topped 108.5 in 5 of its last 10 games (123, 116, 133, 151, 120)."],
+              ["DEN's road scoring", "DEN is 7-3 on the road. It topped 108.5 in 4 of the 6 road games among its last 10."]
+            ],
+            counter: "DET allows just 106.8 per game this season, and its pace over the last 5 is only 93.4, very slow. DEN is on a back-to-back and scored just 105 in a road loss to TOR yesterday."
+          }
+        },
+        "OKC@BKN": {
+          pick: "OKC −8.5",
+          odds: "1.895",
+          reasons: [
+            ["BKN 防守最差", "DRTG 120.9 聯盟第 30，近 10 場 127.8 也是第 30，場均失 119.0 分。"],
+            ["BKN 常大輸", "近 10 場輸 7 場，其中 6 場輸 12 分以上（37、19、12、30、26、24）。"],
+            ["BKN 主場差", "BKN 主場 1-6。實力評分 OKC +2.9，BKN −8.0。"]
+          ],
+          counter: "OKC 4 連敗，近 10 場 2-8，客場只有 4-8。近 5 場 DRTG 122.5，聯盟第 28。",
+          en: {
+            pick: "OKC −8.5",
+            reasons: [
+              ["BKN's league-worst defense", "BKN's defensive rating is 120.9, 30th in the league; over the last 10 it's 127.8, also 30th. It allows 119.0 per game."],
+              ["BKN often loses big", "BKN lost 7 of its last 10, 6 of them by 12 points or more (37, 19, 12, 30, 26, 24)."],
+              ["BKN's poor home form", "BKN is 1-6 at home. Team rating: OKC +2.9, BKN −8.0."]
+            ],
+            counter: "OKC has lost 4 straight, is 2-8 over the last 10 and only 4-8 on the road. Its defensive rating over the last 5 is 122.5, 28th in the league."
+          }
+        },
+        "LAL@HOU": {
+          pick: "LAL +7.5",
+          odds: "1.93",
+          reasons: [
+            ["LAL 進攻效率", "整季 ORTG 118.8，聯盟第 3，場均得 117.4 分。"],
+            ["LAL 防守", "近 5 場 DRTG 105.2（聯盟第 2），近 10 場 110.4（第 6）。"],
+            ["LAL 很少大輸", "近 10 場只輸 2 場（12 分、3 分），輸超過 7.5 分的只有 1 場。"]
+          ],
+          counter: "HOU 主場 10-1，近 10 場 ORTG 126.2，聯盟第 1。HOU 近 10 場有 6 場贏 8 分以上。LAL 背靠背。",
+          en: {
+            pick: "LAL +7.5",
+            reasons: [
+              ["LAL's offensive efficiency", "LAL's offensive rating this season is 118.8, 3rd in the league, and it averages 117.4 points."],
+              ["LAL's defense", "LAL's defensive rating is 105.2 over the last 5 (2nd in the league) and 110.4 over the last 10 (6th)."],
+              ["LAL rarely loses big", "LAL lost only 2 of its last 10 (by 12 and 3), just 1 of them by more than 7.5."]
+            ],
+            counter: "HOU is 10-1 at home, with a 126.2 offensive rating over the last 10, 1st in the league. HOU won 6 of its last 10 by 8 points or more. LAL is on a back-to-back."
+          }
+        },
+        "BOS@DAL": {
+          pick: "總分大 217.5",
+          odds: "1.905",
+          reasons: [
+            ["DAL 比賽總分高", "DAL 近 10 場有 8 場總分超過 217.5。"],
+            ["DAL 進攻升溫", "5 連勝，近 5 場 ORTG 118.0，聯盟第 7。整季場均得 112.8、失 111.7，加起來 224.5。"],
+            ["BOS 背靠背", "昨天在 SAS 失 126 分，今天連打第二場。"]
+          ],
+          counter: "BOS 節奏 95.2，很慢。近 5 場 ORTG 105.8，聯盟最後。BOS 近 10 場有 4 場總分不到 195（191、193、175、173）。",
+          en: {
+            pick: "Total Over 217.5",
+            reasons: [
+              ["DAL's high-scoring games", "8 of DAL's last 10 games had a total over 217.5."],
+              ["DAL's offense heating up", "DAL has won 5 straight, with a 118.0 offensive rating over the last 5, 7th in the league. It scores 112.8 and allows 111.7 per game this season, 224.5 combined."],
+              ["BOS on a back-to-back", "BOS allowed 126 points at SAS yesterday and plays its second straight game today."]
+            ],
+            counter: "BOS's pace is 95.2, very slow. Its offensive rating over the last 5 is 105.8, last in the league. 4 of BOS's last 10 games had a total under 195 (191, 193, 175, 173)."
+          }
+        },
+        "SAS@MIL": {
+          pick: "總分小 228.5",
+          odds: "1.915",
+          reasons: [
+            ["SAS 防守", "DRTG 107.0，聯盟第 2，場均只失 105.5。近 5 場 DRTG 105.3，第 3。"],
+            ["MIL 進攻差", "ORTG 109.9，聯盟第 27，場均只得 109.0。"],
+            ["SAS 比賽總分", "SAS 近 10 場有 6 場總分低於 228.5。"]
+          ],
+          counter: "MIL 防守 DRTG 120.5，聯盟第 28，場均失 119.4。MIL 近 10 場有 5 場總分超過 228.5（235、267、238、261、230）。",
+          en: {
+            pick: "Total Under 228.5",
+            reasons: [
+              ["SAS's defense", "SAS's defensive rating is 107.0, 2nd in the league, allowing just 105.5 per game. Over the last 5 it's 105.3, 3rd."],
+              ["MIL's poor offense", "MIL's offensive rating is 109.9, 27th in the league, and it averages only 109.0 points."],
+              ["SAS's game totals", "6 of SAS's last 10 games had a total under 228.5."]
+            ],
+            counter: "MIL's defensive rating is 120.5, 28th in the league, allowing 119.4 per game. 5 of MIL's last 10 games had a total over 228.5 (235, 267, 238, 261, 230)."
           }
         }
       }
