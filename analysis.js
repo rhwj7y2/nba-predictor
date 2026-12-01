@@ -848,6 +848,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-02": {
+      games: {
+        "MEM@PHI": {
+          pick: "總分大 226.5",
+          odds: "1.915",
+          reasons: [
+            ["兩隊進攻", "MEM ORTG 120.8，聯盟第 2；PHI 近 10 場 ORTG 120.7，第 4。"],
+            ["PHI 防守差", "PHI 近 10 場 DRTG 121.5（第 27），近 5 場 119.9（第 26）。"],
+            ["PHI 比賽總分", "PHI 近 10 場有 6 場總分超過 226.5（235、255、258、237、261、239）。"]
+          ],
+          counter: "MEM 近 5 場節奏只有 94.1，ORTG 掉到 113.9，近 5 場只有 1 場總分超過 226.5。",
+          en: {
+            pick: "Total Over 226.5",
+            reasons: [
+              ["Both offenses", "MEM's offensive rating is 120.8, 2nd in the league; PHI's offensive rating over the last 10 is 120.7, 4th."],
+              ["PHI's poor defense", "PHI's defensive rating over the last 10 is 121.5 (27th), and 119.9 over the last 5 (26th)."],
+              ["PHI's game totals", "6 of PHI's last 10 games had a total over 226.5 (235, 255, 258, 237, 261, 239)."]
+            ],
+            counter: "MEM's pace over the last 5 is only 94.1 and its offensive rating has dropped to 113.9. Only 1 of its last 5 games had a total over 226.5."
+          }
+        },
+        "ATL@MIA": {
+          pick: "總分小 235.5",
+          odds: "1.93",
+          reasons: [
+            ["ATL 防守", "ATL 近 5 場 DRTG 102.6，聯盟第 1；近 10 場 108.9，第 5。"],
+            ["ATL 比賽總分低", "ATL 近 5 場有 4 場總分低於 235.5（229、208、204、173）。"],
+            ["ATL 節奏變慢", "ATL 近 5 場 PACE 97.4，比整季的 101.3 慢不少。"]
+          ],
+          counter: "MIA 近 10 場 ORTG 123.2，聯盟第 3。MIA 近 10 場有 6 場總分超過 235.5。",
+          en: {
+            pick: "Total Under 235.5",
+            reasons: [
+              ["ATL's defense", "ATL's defensive rating over the last 5 is 102.6, 1st in the league; over the last 10 it's 108.9, 5th."],
+              ["ATL's low-scoring games", "4 of ATL's last 5 games had a total under 235.5 (229, 208, 204, 173)."],
+              ["ATL's slowing pace", "ATL's pace over the last 5 is 97.4, quite a bit slower than its season mark of 101.3."]
+            ],
+            counter: "MIA's offensive rating over the last 10 is 123.2, 3rd in the league. 6 of MIA's last 10 games had a total over 235.5."
+          }
+        },
+        "TOR@HOU": {
+          pick: "總分大 216.5",
+          odds: "1.905",
+          reasons: [
+            ["HOU 比賽總分", "HOU 近 10 場有 9 場總分超過 216.5。"],
+            ["HOU 進攻", "ORTG 122.7，聯盟第 1；近 10 場 126.6，也是第 1。整季場均得 118.2。"],
+            ["TOR 近期進攻升溫", "TOR 近 5 場 ORTG 120.0，聯盟第 2。最近兩場得 124、118。"]
+          ],
+          counter: "TOR 近 10 場節奏 92.2，聯盟最慢。HOU 背靠背。",
+          en: {
+            pick: "Total Over 216.5",
+            reasons: [
+              ["HOU's game totals", "9 of HOU's last 10 games had a total over 216.5."],
+              ["HOU's offense", "Offensive rating 122.7, 1st in the league; 126.6 over the last 10, also 1st. It averages 118.2 points this season."],
+              ["TOR's offense heating up", "TOR's offensive rating over the last 5 is 120.0, 2nd in the league. It scored 124 and 118 in the last two games."]
+            ],
+            counter: "TOR's pace over the last 10 is 92.2, slowest in the league. HOU is on a back-to-back."
+          }
+        },
+        "LAC@PHX": {
+          pick: "LAC 大 107.5",
+          odds: "1.846",
+          reasons: [
+            ["本季交手", "11/11 LAC 在 PHX 客場得 110 分，超過 107.5。"],
+            ["PHX 防守", "DRTG 116.8，聯盟第 22，場均失 114.8。"],
+            ["PHX 近期失分", "PHX 目前 3 連敗，近 5 場有 4 場失分超過 107.5（119、116、113、112）。"]
+          ],
+          counter: "LAC 近 5 場沒有一場得分超過 107.5（100、104、97、104、103）。近 5 場 ORTG 107.2，聯盟第 29，7 連敗。",
+          en: {
+            pick: "LAC Over 107.5",
+            reasons: [
+              ["This season's meeting", "On 11/11 LAC scored 110 on the road at PHX, above 107.5."],
+              ["PHX's defense", "Defensive rating 116.8, 22nd in the league, allowing 114.8 per game."],
+              ["PHX's recent points allowed", "PHX has lost 3 straight and allowed more than 107.5 in 4 of its last 5 (119, 116, 113, 112)."]
+            ],
+            counter: "LAC didn't top 107.5 in any of its last 5 (100, 104, 97, 104, 103). Its offensive rating over the last 5 is 107.2, 29th in the league, and it has lost 7 straight."
+          }
+        },
+        "MIN@POR": {
+          pick: "POR −2.5",
+          odds: "1.885",
+          reasons: [
+            ["POR 近況", "4 連勝，近 5 場 4-1，主場 6-2。"],
+            ["POR 進攻", "ORTG 117.5，聯盟第 6；MIN 只有 115.4，第 12。POR 近 5 場 ORTG 117.0。"],
+            ["POR 主場", "近 10 場 4 個主場全贏，而且都贏 3 分以上（10、5、22、3）。"]
+          ],
+          counter: "本季兩次交手都是 MIN 贏（106-98、106-105）。MIN DRTG 聯盟第 1，近 5 場 ORTG 118.7，第 4。",
+          en: {
+            pick: "POR −2.5",
+            reasons: [
+              ["POR's form", "4 straight wins, 4-1 over the last 5, 6-2 at home."],
+              ["POR's offense", "Offensive rating 117.5, 6th in the league; MIN's is only 115.4, 12th. POR's offensive rating over the last 5 is 117.0."],
+              ["POR at home", "POR won all 4 home games among its last 10, each by 3 points or more (10, 5, 22, 3)."]
+            ],
+            counter: "MIN won both meetings this season (106-98, 106-105). MIN has the league's No. 1 defensive rating, and its offensive rating over the last 5 is 118.7, 4th."
+          }
+        }
+      }
     }
   }
 };
