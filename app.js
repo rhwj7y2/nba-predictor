@@ -1360,6 +1360,28 @@
     return hashOf({ tab: "matchup", away: g.a, home: g.h, date: date, neutral: g.n ? "1" : "", pre: g.s === "F" ? "1" : "" });
   }
 
+  // 卡片左下角的 💬：這場有沒有人留言。Firebase 規則只開放讀「單一場」的留言（不能一次列出全部），所以每張卡片各問一次；
+  // shallow=true 只回留言編號、不回內容，很小。有留言的記住就不再問，沒留言的 2 分鐘後才會再問（開著頁面時別人新留的才看得到）
+  var cmFlag = {}, cmPending = {};  // cmFlag[key] = { has: 有沒有留言, t: 查的時間 }
+  var CM_ICON = '<span class="gm-cm" role="img" aria-label="有留言" title="有留言">💬</span>';
+  function cmKnown(key) { var f = cmFlag[key]; return !!(f && f.has); }
+  function cmFresh(key) { var f = cmFlag[key]; return !!f && (f.has || Date.now() - f.t < 120000); }
+  function checkCommentFlag(key) {
+    if (!COMMENT_DB || cmFresh(key)) return Promise.resolve(cmKnown(key));
+    if (cmPending[key]) return cmPending[key];
+    cmPending[key] = fetch(commentUrl(key, "?shallow=true")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { cmFlag[key] = { has: !!d && Object.keys(d).length > 0, t: Date.now() }; return cmFlag[key].has; })
+      ["catch"](function () { return false; })  // 這次問不到就當作沒有，下次畫卡片時再問
+      .then(function (has) { delete cmPending[key]; return has; });
+    return cmPending[key];
+  }
+  function addCommentIcon(el) {  // 卡片畫好之後才知道有留言：把 💬 補在 📝 的右邊（沒有 📝 就自己一個）
+    if (el.querySelector(".gm-cm")) return;
+    var box = el.querySelector(".gm-ico"), pred = el.querySelector(".game-pred");
+    if (!box && pred) { box = document.createElement("span"); box.className = "gm-ico"; pred.appendChild(box); }
+    if (box) box.insertAdjacentHTML("beforeend", CM_ICON);
+  }
+
   // 一邊的球隊：隊徽、隊名、戰績（沒決定的隊伍顯示「待定」）
   // 預測勝率條（信心下面）：模型預測分差 M（主隊 - 客隊，已含傷病、連兩天）換成主隊勝率 = Φ(M / 13.5)，Φ 是標準常態累積分布
   // 13.5 是分差換成勝率用的標準差；三季回測（3,643 場）各勝率區間的預測和實際大致吻合
@@ -1502,7 +1524,10 @@
       }
     }
 
-    if (analysisOf(g)) line += '<span class="gm-an-c" role="img" aria-label="賽前分析" title="賽前分析">📝</span>';  // 有寫分析的比賽：卡片左下角放 📝（和右下角的信心對稱）
+    // 卡片左下角的小圖示（和右下角的信心對稱）：📝 = 有寫賽前分析、💬 = 有人留言（留言要問 Firebase，先用查過的結果，沒查過的畫好卡片後再補上）
+    var cmKey = a && h ? commentKey(g) : "";
+    var icons = (analysisOf(g) ? '<span role="img" aria-label="賽前分析" title="賽前分析">📝</span>' : "") + (cmKey && cmKnown(cmKey) ? CM_ICON : "");
+    if (icons) line += '<span class="gm-ico">' + icons + "</span>";
 
     // 已完賽、有賽前預測：最上面一列 = 有標籤（NBA 盃小組賽等）= 左邊標籤、右邊預測正確/失敗；沒標籤 = 預測正確/失敗置中；其他卡片標籤照舊置中
     var head = g.s === "F" && a && h && pi
@@ -1513,6 +1538,7 @@
       '<div class="gm-row"' + (nTop ? ' style="--gm-top:' + nTop * 19 + 'px"' : "") + ">" + teamCell(a, hasTop ? stA : undefined, showCup && cupRecord(g.a)) +
       '<div class="gm-mid">' + mid + "</div>" + teamCell(h, hasTop ? stH : undefined, showCup && cupRecord(g.h)) + "</div>" +
       (line ? '<div class="game-pred">' + line + "</div>" : "");
+    if (cmKey && !cmFresh(cmKey)) checkCommentFlag(cmKey).then(function (has) { if (has) addCommentIcon(el); });
     var li = document.createElement("li");
     li.appendChild(el);
     return li;
@@ -1865,6 +1891,7 @@
         d = d || {};
         cmt.list = Object.keys(d).map(function (id) { return { id: id, m: String((d[id] && d[id].m) || ""), t: Number(d[id] && d[id].t) || 0 }; })
           .sort(function (x, y) { return y.t - x.t || (x.id < y.id ? 1 : -1); });
+        cmFlag[key] = { has: cmt.list.length > 0, t: Date.now() };  // 賽程卡片左下角的 💬 用這個，回到賽程時馬上看得到剛留的言
         cmt.state = "ok";
         drawComments();
       })
