@@ -1767,7 +1767,7 @@
     var html = '<div class="an" translate="no">' +
       '<div class="an-pick"><div class="an-main"><span class="an-label">' + L[0] + '</span><b class="an-pick-text">' + esc(t.pick) + "</b></div>" +
       '<div class="an-res"><span class="an-label">' + L[1] + '</span><span class="an-res-mark">' + (mark || "—") + "</span></div></div>" +
-      '<div class="an-h">' + L[2] + '</div><ol class="an-reasons">' + t.reasons.map(function (r) { return "<li><b>" + esc(r[0]) + "</b>" + body(r[1]) + "</li>"; }).join("") + "</ol>" +
+      '<div class="an-h">' + L[2] + '</div><ol class="an-reasons">' + t.reasons.map(function (r) { return "<li>" + (r[0] ? "<b>" + esc(r[0]) + "</b>" : "") + body(r[1]) + "</li>"; }).join("") + "</ol>" +
       (t.counter ? '<div class="an-counter"><b>' + L[3] + "</b>" + body(t.counter) + "</div>" : "") +
       "</div>";
     card.innerHTML = foldHtml("analysis", iconTitle("📝", "賽前分析"), html);

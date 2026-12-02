@@ -2,7 +2,7 @@
 // 比賽頁在「留言」上面多一張「📝 賽前分析」卡片（預設收起），只有這裡有寫到的場次才出現。
 // days["台灣日期"] = { games: { "客隊@主隊"（網站用的縮寫）: 那一場 } }
 // 結果不用寫：比賽打完後網站用最終比分自動判定（app.js 的 gradePick），pick 要照這些寫法：總分大 231.5 / PHI 小 120.5 / NYK 不讓分 / MEM +6.5
-// 每場：pick = 選擇、odds = 賠率（只留紀錄，網站不顯示）、reasons = [[粗體小標, 內文], ...]、counter = 反向
+// 每場：pick = 選擇、odds = 賠率（只留紀錄，網站不顯示）、reasons = [[粗體小標, 內文], ...]（Notion 沒寫小標時，小標留空字串 ""）、counter = 反向
 // en = 英文版的 pick / reasons / counter（網站切到 EN 時顯示；沒寫 en 的場次，英文版會顯示中文原文）
 window.NBA_ANALYSIS = {
   days: {
@@ -944,6 +944,105 @@ window.NBA_ANALYSIS = {
               ["POR at home", "POR won all 4 home games among its last 10, each by 3 points or more (10, 5, 22, 3)."]
             ],
             counter: "MIN won both meetings this season (106-98, 106-105). MIN has the league's No. 1 defensive rating, and its offensive rating over the last 5 is 118.7, 4th."
+          }
+        }
+      }
+    },
+    "2026-12-03": {
+      games: {
+        "DEN@PHI": {
+          pick: "DEN 小 117.5",
+          odds: "1.846",
+          reasons: [
+            ["", "DEN 整季場均得 114.7，比 117.5 低 3 分。"],
+            ["", "DEN 近 5 場 ORTG 掉到 113.9（聯盟第 14），最近兩場只得 105、99。"],
+            ["", "PHI 近 5 場 DRTG 114.5（第 16），比近 10 場的 119.0 好不少。"]
+          ],
+          counter: "PHI 近 10 場 DRTG 119.0（聯盟第 24），有 5 場失分超過 117.5。PHI 背靠背，主力如果休息，DEN 比較好得分。",
+          en: {
+            pick: "DEN Under 117.5",
+            reasons: [
+              ["", "DEN averages 114.7 points this season, 3 below 117.5."],
+              ["", "DEN's offensive rating over the last 5 has dropped to 113.9 (14th in the league), and it scored only 105 and 99 in the last two games."],
+              ["", "PHI's defensive rating over the last 5 is 114.5 (16th), much better than its 119.0 over the last 10."]
+            ],
+            counter: "PHI's defensive rating over the last 10 is 119.0 (24th in the league), and it allowed more than 117.5 in 5 of those games. PHI is on a back-to-back; if its starters rest, DEN will find it easier to score."
+          }
+        },
+        "ORL@DAL": {
+          pick: "總分小 219.5",
+          odds: "1.895",
+          reasons: [
+            ["", "ORL 近 5 場有 4 場總分低於 219.5（212、190、207、209）。"],
+            ["", "ORL 近 5 場 PACE 92.1，近 10 場 94.3，整季 96.0。"],
+            ["", "ORL 整季場均只得 107.9，ORTG 聯盟第 23。"]
+          ],
+          counter: "DAL 近 10 場有 8 場總分超過 219.5，DAL 節奏 98.8。",
+          en: {
+            pick: "Total Under 219.5",
+            reasons: [
+              ["", "4 of ORL's last 5 games had a total under 219.5 (212, 190, 207, 209)."],
+              ["", "ORL's pace is 92.1 over the last 5, 94.3 over the last 10 and 96.0 for the season."],
+              ["", "ORL averages only 107.9 points this season, with the 23rd-ranked offensive rating in the league."]
+            ],
+            counter: "8 of DAL's last 10 games had a total over 219.5, and DAL's pace is 98.8."
+          }
+        },
+        "LAL@NOP": {
+          pick: "總分小 228.5",
+          odds: "1.94",
+          reasons: [
+            ["", "LAL 最近 5 場總分全部低於 228.5（210、203、195、198、215）。"],
+            ["", "LAL 近 5 場 DRTG 107.9（聯盟第 5），近 10 場 110.5（第 6），近 5 場節奏只有 93.1。"],
+            ["", "NOP 近 5 場 ORTG 107.5（聯盟第 28），近 10 場 110.3（第 27）。"]
+          ],
+          counter: "NOP 防守 DRTG 118.6（聯盟第 26），場均失 120.4。",
+          en: {
+            pick: "Total Under 228.5",
+            reasons: [
+              ["", "LAL's last 5 games all had a total under 228.5 (210, 203, 195, 198, 215)."],
+              ["", "LAL's defensive rating is 107.9 over the last 5 (5th in the league) and 110.5 over the last 10 (6th), and its pace over the last 5 is only 93.1."],
+              ["", "NOP's offensive rating is 107.5 over the last 5 (28th in the league) and 110.3 over the last 10 (27th)."]
+            ],
+            counter: "NOP's defensive rating is 118.6 (26th in the league), allowing 120.4 per game."
+          }
+        },
+        "TOR@SAS": {
+          pick: "TOR 大 100.5",
+          odds: "1.89",
+          reasons: [
+            ["", "TOR 近 10 場有 8 場超過 100.5，最近三場 124、118、114。"],
+            ["", "TOR 近 5 場 ORTG 120.0，聯盟第 3。"],
+            ["", "SAS 近 10 場有 7 場失分超過 100.5。"]
+          ],
+          counter: "SAS 防守 DRTG 108.1（聯盟第 3），場均只失 106.7。TOR 節奏 92.2，聯盟最慢，又背靠背。",
+          en: {
+            pick: "TOR Over 100.5",
+            reasons: [
+              ["", "TOR topped 100.5 in 8 of its last 10 games, scoring 124, 118 and 114 in the last three."],
+              ["", "TOR's offensive rating over the last 5 is 120.0, 3rd in the league."],
+              ["", "SAS allowed more than 100.5 in 7 of its last 10 games."]
+            ],
+            counter: "SAS's defensive rating is 108.1 (3rd in the league), allowing just 106.7 per game. TOR's pace is 92.2, the slowest in the league, and it's on a back-to-back."
+          }
+        },
+        "NYK@MIL": {
+          pick: "NYK 小 114.5",
+          odds: "1.875",
+          reasons: [
+            ["", "NYK 近 10 場有 8 場低於 114.5，整季場均只得 109.7。"],
+            ["", "NYK 整季 PACE 95.3，近 10 場 95.9。"],
+            ["", "MIL 近 10 場只有 4 場失分超過 114.5。"]
+          ],
+          counter: "MIL 防守 DRTG 120.6（聯盟第 28），場均失 119.7。NYK 近 5 場有 2 場超過 114.5（121、117）。",
+          en: {
+            pick: "NYK Under 114.5",
+            reasons: [
+              ["", "NYK scored under 114.5 in 8 of its last 10 games and averages only 109.7 this season."],
+              ["", "NYK's pace is 95.3 for the season and 95.9 over the last 10."],
+              ["", "Only 4 of MIL's last 10 games allowed more than 114.5."]
+            ],
+            counter: "MIL's defensive rating is 120.6 (28th in the league), allowing 119.7 per game. NYK topped 114.5 in 2 of its last 5 (121, 117)."
           }
         }
       }
