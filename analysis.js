@@ -1046,6 +1046,67 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-04": {
+      games: {
+        "WAS@MIA": {
+          pick: "總分小 232.5",
+          odds: "1.93",
+          reasons: [
+            ["", "WSH 近 5 場有 4 場總分低於 232.5（192、212、207、218）。"],
+            ["", "WSH 打得很慢，節奏近 10 場 95.3，近 5 場 94.2。"],
+            ["", "MIA 進攻在降溫，近 5 場 ORTG 掉到 114.6，這 5 場只有 2 場得分超過 121。"]
+          ],
+          counter: "MIA 近 10 場有 6 場總分超過 232.5。WSH 近 10 場 DRTG 122.5（聯盟第 29），守不住的話分數會很高。",
+          en: {
+            pick: "Total Under 232.5",
+            reasons: [
+              ["", "4 of WSH's last 5 games had a total under 232.5 (192, 212, 207, 218)."],
+              ["", "WSH plays very slowly: a 95.3 pace over the last 10 and 94.2 over the last 5."],
+              ["", "MIA's offense is cooling off: its offensive rating over the last 5 has dropped to 114.6, and it topped 121 points in only 2 of those 5 games."]
+            ],
+            counter: "6 of MIA's last 10 games had a total over 232.5. WSH's defensive rating over the last 10 is 122.5 (29th in the league); if it can't stop anyone, the score will be high."
+          }
+        },
+        "CLE@CHI": {
+          pick: "CHI +3.5",
+          odds: "1.945",
+          reasons: [
+            ["", "CLE 客場只有 2-7，目前 4 連敗，最近三個客場分別輸 12、14、19 分。"],
+            ["", "CLE 最近防守很差，近 10 場 DRTG 122.3（第 28），近 5 場 122.7（第 29）。"],
+            ["", "CHI 4 連勝，近 5 場 ORTG 123.3，聯盟第 2。"]
+          ],
+          counter: "CHI 整季 DRTG 118.9（聯盟第 27），場均失 121.5 分。CHI 這 4 連勝有 3 場只贏 1、2、6 分。",
+          en: {
+            pick: "CHI +3.5",
+            reasons: [
+              ["", "CLE is only 2-7 on the road and has lost 4 straight, losing its last three road games by 12, 14 and 19."],
+              ["", "CLE's recent defense is poor: a 122.3 defensive rating over the last 10 (28th) and 122.7 over the last 5 (29th)."],
+              ["", "CHI has won 4 straight, with a 123.3 offensive rating over the last 5, 2nd in the league."]
+            ],
+            counter: "CHI's defensive rating this season is 118.9 (27th in the league), allowing 121.5 per game. 3 of CHI's 4 straight wins were by just 1, 2 and 6 points."
+          }
+        },
+        "UTA@POR": {
+          pick: "UTA 小 107.5",
+          odds: "1.823",
+          reasons: [
+            ["", "UTA 很容易失誤，場均 17.4 次，聯盟第 29。"],
+            ["", "POR 最近防守很好，近 10 場 DRTG 108.0（第 5），場均只失 106.8 分。阻攻場均 5.8 次，聯盟第 2。"],
+            ["", "UTA 整季 ORTG 108.8（聯盟第 28），場均只得 108.3 分。9 個客場有 4 場得分不到 107.5（97、100、100、94）。"]
+          ],
+          counter: "UTA 近 10 場有 6 場得分超過 107.5，近 5 個客場也有 4 場超過（118、132、109、114）。近 10 場 ORTG 113.3，比整季高很多。",
+          en: {
+            pick: "UTA Under 107.5",
+            reasons: [
+              ["", "UTA turns the ball over a lot: 17.4 per game, 29th in the league."],
+              ["", "POR's recent defense is good: a 108.0 defensive rating over the last 10 (5th), allowing just 106.8 per game. It averages 5.8 blocks, 2nd in the league."],
+              ["", "UTA's offensive rating this season is 108.8 (28th in the league), and it averages only 108.3 points. It scored under 107.5 in 4 of its 9 road games (97, 100, 100, 94)."]
+            ],
+            counter: "UTA topped 107.5 in 6 of its last 10, and in 4 of its last 5 road games (118, 132, 109, 114). Its offensive rating over the last 10 is 113.3, much higher than its season mark."
+          }
+        }
+      }
     }
   }
 };
