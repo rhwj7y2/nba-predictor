@@ -1107,6 +1107,48 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-05": {
+      games: {
+        "PHI@ATL": {
+          pick: "ATL +1.5",
+          odds: "1.93",
+          reasons: [
+            ["", "ATL 最近防守很好，近 10 場 DRTG 108.1（聯盟第 4），近 5 場 107.4（第 3）。"],
+            ["", "PHI 進攻在降溫，近 5 場 ORTG 從近 10 場的 120.5（第 3）掉到 111.9（第 19），這 5 場只有 1 場得分超過 114（111、111、93、103、119）。"],
+            ["", "ATL 進攻籃板場均 13.7（聯盟第 2），PHI 只有 10.3（第 28）。"]
+          ],
+          counter: "PHI 客場 8-2，ATL 主場只有 5-4。ATL 目前 2 連敗。",
+          en: {
+            pick: "ATL +1.5",
+            reasons: [
+              ["", "ATL's recent defense is very good: a 108.1 defensive rating over the last 10 (4th in the league) and 107.4 over the last 5 (3rd)."],
+              ["", "PHI's offense is cooling off: its offensive rating fell from 120.5 over the last 10 (3rd) to 111.9 over the last 5 (19th), and it topped 114 points in only 1 of those 5 games (111, 111, 93, 103, 119)."],
+              ["", "ATL averages 13.7 offensive rebounds (2nd in the league), while PHI gets only 10.3 (28th)."]
+            ],
+            counter: "PHI is 8-2 on the road, while ATL is only 5-4 at home. ATL has lost 2 straight."
+          }
+        },
+        "SAS@DAL": {
+          pick: "DAL 大 107.5",
+          odds: "1.89",
+          reasons: [
+            ["", "SAS 最近防守退步，近 5 場 DRTG 112.1（聯盟第 13），場均失 111.6（第 20），這 5 場有 3 場失分超過 107.5（116、132、109）。"],
+            ["", "DAL 近 10 場有 6 場得分超過 107.5（117、116、110、116、120、113）。"],
+            ["", "SAS 最近打得很快，近 5 場節奏 99.6（聯盟第 3），兩隊的回合數會比較多。"]
+          ],
+          counter: "SAS 整季 DRTG 108.2（聯盟第 3），場均只失 106.8。DAL 近 10 場 ORTG 110.0（第 28），最近兩場只得 101、96。",
+          en: {
+            pick: "DAL Over 107.5",
+            reasons: [
+              ["", "SAS's recent defense has slipped: a 112.1 defensive rating over the last 5 (13th in the league), allowing 111.6 per game (20th), and it allowed more than 107.5 in 3 of those 5 games (116, 132, 109)."],
+              ["", "DAL topped 107.5 in 6 of its last 10 games (117, 116, 110, 116, 120, 113)."],
+              ["", "SAS has been playing fast lately: a 99.6 pace over the last 5 (3rd in the league), so there will be more possessions in this game."]
+            ],
+            counter: "SAS's defensive rating this season is 108.2 (3rd in the league), allowing just 106.8 per game. DAL's offensive rating over the last 10 is 110.0 (28th), and it scored only 101 and 96 in the last two games."
+          }
+        }
+      }
     }
   }
 };
