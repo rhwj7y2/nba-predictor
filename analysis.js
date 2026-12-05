@@ -1149,6 +1149,48 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-06": {
+      games: {
+        "BOS@DET": {
+          pick: "BOS 小 106.5",
+          odds: "1.846",
+          reasons: [
+            ["", "BOS 近 10 場有 7 場得分低於 106.5（105、101、96、87、86、105、105），近 10 場場均 107.2 分（聯盟第 26）。"],
+            ["", "DET 從 11/25 開始沒有 Cade，這 5 場有 4 場失分低於 106.5（86、98、99、89）。DET 近 5 場 DRTG 101.0，聯盟第 1。"],
+            ["", "兩隊都打得很慢，BOS 整季節奏 95.3（第 29），DET 近 10 場 94.7（第 27）。"]
+          ],
+          counter: "BOS 三分出手場均 44.0 次（第 2），最近兩個客場得 131、125。BOS 進攻籃板 13.4（第 3），DET 防守籃板只有 30.7（第 24）。",
+          en: {
+            pick: "BOS Under 106.5",
+            reasons: [
+              ["", "BOS scored under 106.5 in 7 of its last 10 games (105, 101, 96, 87, 86, 105, 105) and averages 107.2 over the last 10 (26th in the league)."],
+              ["", "DET has been without Cade since 11/25, and in those 5 games it allowed under 106.5 in 4 (86, 98, 99, 89). DET's defensive rating over the last 5 is 101.0, 1st in the league."],
+              ["", "Both teams play slowly: BOS's pace this season is 95.3 (29th), and DET's over the last 10 is 94.7 (27th)."]
+            ],
+            counter: "BOS takes 44.0 threes per game (2nd) and scored 131 and 125 in its last two road games. BOS grabs 13.4 offensive rebounds (3rd), while DET gets only 30.7 defensive rebounds (24th)."
+          }
+        },
+        "MEM@POR": {
+          pick: "POR -4.5",
+          odds: "2.003",
+          reasons: [
+            ["", "MEM 目前 3 連敗，分別輸 8、6、8 分。"],
+            ["", "MEM 進攻很冷，近 5 場場均只得 102.0（聯盟第 29），ORTG 108.8（第 27）。"],
+            ["", "POR 近 5 場 4-1，DRTG 107.3（第 2）。8 個主場有 5 場贏超過 4.5 分（贏 20、10、5、22、9）。"]
+          ],
+          counter: "MEM 客場 10-3，近 5 場只失 101.8 分（第 3）。POR 近 10 場 ORTG 112.7（第 23），最近 5 個主場只有 3 場贏超過 4.5 分。",
+          en: {
+            pick: "POR -4.5",
+            reasons: [
+              ["", "MEM has lost 3 straight, by 8, 6 and 8 points."],
+              ["", "MEM's offense is cold: it averages only 102.0 over the last 5 (29th in the league), with an offensive rating of 108.8 (27th)."],
+              ["", "POR is 4-1 over the last 5 with a 107.3 defensive rating (2nd). It won 5 of its 8 home games by more than 4.5 (by 20, 10, 5, 22, 9)."]
+            ],
+            counter: "MEM is 10-3 on the road and allowed only 101.8 over the last 5 (3rd). POR's offensive rating over the last 10 is 112.7 (23rd), and it won by more than 4.5 in only 3 of its last 5 home games."
+          }
+        }
+      }
     }
   }
 };
