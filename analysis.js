@@ -1191,6 +1191,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-07": {
+      games: {
+        "PHX@HOU": {
+          pick: "PHX +9.5",
+          odds: "1.977",
+          reasons: [
+            ["", "PHX 最近 6 個客場只有 1 場輸超過 9.5。"],
+            ["", "HOU 近 5 場節奏 94.8（聯盟第 26），回合少比較難拉開分差。"],
+            ["", "HOU 最近 5 個主場有 2 場只贏 5 分。"]
+          ],
+          counter: "PHX 近 5 場 1-4，近 5 場 ORTG 110.4（第 22）。HOU 5 連勝、主場 12-1，ORTG 122.6（聯盟第 1），最近 5 個主場有 3 場贏超過 9.5（贏 12、12、38）。",
+          en: {
+            pick: "PHX +9.5",
+            reasons: [
+              ["", "PHX lost by more than 9.5 in only 1 of its last 6 road games."],
+              ["", "HOU's pace over the last 5 is 94.8 (26th in the league); fewer possessions make it harder to build a big margin."],
+              ["", "In 2 of its last 5 home games, HOU won by only 5 points."]
+            ],
+            counter: "PHX is 1-4 over the last 5 with a 110.4 offensive rating (22nd). HOU has won 5 straight, is 12-1 at home, and has the league's best offensive rating at 122.6; it won by more than 9.5 in 3 of its last 5 home games (by 12, 12, 38)."
+          }
+        },
+        "ORL@CLE": {
+          pick: "ORL 不讓分",
+          odds: "2.047",
+          reasons: [
+            ["", "ORL 客場 9-4，最近 7 個客場贏了 6 場。"],
+            ["", "CLE 近 5 場 1-4，近 5 場 DRTG 121.3（聯盟第 29），最近 2 個主場都輸（輸 5、輸 17）。"],
+            ["", "ORL 近 10 場 7-3，近 5 場只失 101.6 分（第 2）。"]
+          ],
+          counter: "ORL 近 5 場場均只得 102.0（第 29），節奏 91.9（第 29）。CLE 整季 ORTG 117.2，聯盟第 5。",
+          en: {
+            pick: "ORL Moneyline",
+            reasons: [
+              ["", "ORL is 9-4 on the road and has won 6 of its last 7 road games."],
+              ["", "CLE is 1-4 over the last 5 with a 121.3 defensive rating over that span (29th in the league), and lost its last 2 home games (by 5 and 17)."],
+              ["", "ORL is 7-3 over the last 10 and allowed only 101.6 per game over the last 5 (2nd)."]
+            ],
+            counter: "ORL averages only 102.0 over the last 5 (29th) with a 91.9 pace (29th). CLE's offensive rating this season is 117.2, 5th in the league."
+          }
+        },
+        "WAS@NYK": {
+          pick: "WAS 大 103.5",
+          odds: "1.962",
+          reasons: [
+            ["", "NYK 近 5 場有 4 場失分超過 103.5（108、132、123、114），近 5 場 DRTG 118.1（聯盟第 24）。"],
+            ["", "WAS 近 10 場有 6 場得分超過 103.5，近 5 場 ORTG 113.7（第 11）。"],
+            ["", "NYK 最近打得比較快，近 5 場節奏 98.0，整季只有 95.5。"]
+          ],
+          counter: "WAS 最近 4 個客場只有 1 場超過 103.5（103、98、103、121）。NYK 整季場均只失 106.1，聯盟第 3。",
+          en: {
+            pick: "WAS Over 103.5",
+            reasons: [
+              ["", "NYK allowed more than 103.5 in 4 of its last 5 games (108, 132, 123, 114), with a 118.1 defensive rating over the last 5 (24th in the league)."],
+              ["", "WAS topped 103.5 in 6 of its last 10 games, and its offensive rating over the last 5 is 113.7 (11th)."],
+              ["", "NYK has been playing faster lately: a 98.0 pace over the last 5 versus 95.5 for the season."]
+            ],
+            counter: "WAS topped 103.5 in only 1 of its last 4 road games (103, 98, 103, 121). NYK allows just 106.1 per game this season, 3rd in the league."
+          }
+        },
+        "LAC@MIN": {
+          pick: "MIN -8.5",
+          odds: "1.915",
+          reasons: [
+            ["", "LAC 客場 1-10，最近 6 個客場有 4 場輸超過 8.5（輸 12、10、12、18）。"],
+            ["", "LAC 近 10 場 2-8，近 10 場 ORTG 110.5（聯盟第 28）。"],
+            ["", "MIN 整季 DRTG 106.1（聯盟第 1），近 10 場 8-2。"]
+          ],
+          counter: "MIN 最近 6 個主場只有 2 場贏超過 8.5（贏 9、26）。LAC 上一場對 MIN 只輸 2 分（122-124）。",
+          en: {
+            pick: "MIN -8.5",
+            reasons: [
+              ["", "LAC is 1-10 on the road and lost by more than 8.5 in 4 of its last 6 road games (by 12, 10, 12, 18)."],
+              ["", "LAC is 2-8 over the last 10, with a 110.5 offensive rating over that span (28th in the league)."],
+              ["", "MIN's defensive rating this season is 106.1, 1st in the league, and it is 8-2 over the last 10."]
+            ],
+            counter: "MIN won by more than 8.5 in only 2 of its last 6 home games (by 9 and 26). LAC lost the last meeting with MIN by just 2 (122-124)."
+          }
+        },
+        "LAL@OKC": {
+          pick: "LAL -1.5",
+          odds: "1.956",
+          reasons: [
+            ["", "LAL 客場 9-3，最近 6 個客場有 4 場過 -1.5。"],
+            ["", "OKC 近 5 場 1-4，近 5 場 DRTG 120.6（聯盟第 27），最近 4 個主場 1-3。"],
+            ["", "LAL 防守最近很好，近 5 場只失 104.2 分（第 6）。"]
+          ],
+          counter: "OKC 主場整季 6-3。LAL 近 5 場場均只得 108.4，節奏 95.5（第 24），進攻降溫。",
+          en: {
+            pick: "LAL -1.5",
+            reasons: [
+              ["", "LAL is 9-3 on the road and won by more than 1.5 in 4 of its last 6 road games."],
+              ["", "OKC is 1-4 over the last 5 with a 120.6 defensive rating over that span (27th in the league), and 1-3 in its last 4 home games."],
+              ["", "LAL's defense has been very good lately, allowing just 104.2 over the last 5 (6th)."]
+            ],
+            counter: "OKC is 6-3 at home this season. LAL averages only 108.4 over the last 5 with a 95.5 pace (24th), so its offense has cooled."
+          }
+        }
+      }
     }
   }
 };
