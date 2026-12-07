@@ -1,7 +1,7 @@
 // 我的賽前分析（手寫紀錄，從 Notion 複製；網站不會自動同步，Notion 改了要重新複製）。
 // 比賽頁在「留言」上面多一張「📝 賽前分析」卡片（預設收起），只有這裡有寫到的場次才出現。
 // days["台灣日期"] = { games: { "客隊@主隊"（網站用的縮寫）: 那一場 } }
-// 結果不用寫：比賽打完後網站用最終比分自動判定（app.js 的 gradePick），pick 要照這些寫法：總分大 231.5 / PHI 小 120.5 / NYK 不讓分 / MEM +6.5
+// 結果不用寫：比賽打完後網站用最終比分自動判定（app.js 的 gradePick），pick 要照這些寫法：總分大 231.5（或只寫「大 231.5」）/ PHI 小 120.5 / NYK 不讓分 / MEM +6.5
 // 每場：pick = 選擇、odds = 賠率（只留紀錄，網站不顯示）、reasons = [[粗體小標, 內文], ...]（Notion 沒寫小標時，小標留空字串 ""）、counter = 反向
 // en = 英文版的 pick / reasons / counter（網站切到 EN 時顯示；沒寫 en 的場次，英文版會顯示中文原文）
 window.NBA_ANALYSIS = {
@@ -1287,6 +1287,86 @@ window.NBA_ANALYSIS = {
               ["", "LAL's defense has been very good lately, allowing just 104.2 over the last 5 (6th)."]
             ],
             counter: "OKC is 6-3 at home this season. LAL averages only 108.4 over the last 5 with a 95.5 pace (24th), so its offense has cooled."
+          }
+        }
+      }
+    },
+    "2026-12-08": {
+      games: {
+        "MIA@IND": {
+          pick: "IND 小 118.5",
+          odds: "1.846",
+          reasons: [
+            ["", "IND 整季場均只得 112.2 分，ORTG 112.1（聯盟第 24）。"],
+            ["", "IND 最近 5 個主場只有 1 場超過 118.5（114、106、104、125、87）。"],
+            ["", "MIA 防守最近變好，近 5 場 DRTG 111.1（第 12），近 5 場失分 111.2。"]
+          ],
+          counter: "MIA 節奏聯盟第 1（101.2），整季失分 117.5（第 25）。IND 最近兩場在客場都得到 120 分以上（124、127）。",
+          en: {
+            pick: "IND Under 118.5",
+            reasons: [
+              ["", "IND averages only 112.2 points this season, with a 112.1 offensive rating (24th in the league)."],
+              ["", "IND topped 118.5 in only 1 of its last 5 home games (114, 106, 104, 125, 87)."],
+              ["", "MIA's defense has improved lately: a 111.1 defensive rating over the last 5 (12th), allowing 111.2 per game in that span."]
+            ],
+            counter: "MIA has the league's fastest pace (101.2) and allows 117.5 per game this season (25th). IND scored over 120 in each of its last two road games (124, 127)."
+          }
+        },
+        "CHA@TOR": {
+          pick: "TOR 大 107.5",
+          odds: "1.89",
+          reasons: [
+            ["", "TOR 近 5 場每場都超過 107.5（111、124、118、114、109），近 5 場 ORTG 119.8（聯盟第 3）。"],
+            ["", "CHA 近 5 場 DRTG 120.4（第 26），近 10 場 117.5（第 23）。"],
+            ["", "TOR 最近 3 個主場都超過 107.5（111、124、118）。"]
+          ],
+          counter: "兩隊節奏都很慢，CHA 整季 94.2 是聯盟最慢，TOR 近 10 場 93.5（第 29），回合少比較難得分。",
+          en: {
+            pick: "TOR Over 107.5",
+            reasons: [
+              ["", "TOR topped 107.5 in each of its last 5 games (111, 124, 118, 114, 109), with a 119.8 offensive rating over that span (3rd in the league)."],
+              ["", "CHA's defensive rating is 120.4 over the last 5 (26th) and 117.5 over the last 10 (23rd)."],
+              ["", "TOR topped 107.5 in each of its last 3 home games (111, 124, 118)."]
+            ],
+            counter: "Both teams play slowly: CHA's 94.2 pace this season is the slowest in the league, and TOR's over the last 10 is 93.5 (29th). Fewer possessions make scoring harder."
+          }
+        },
+        "BKN@CHI": {
+          pick: "CHI -3.5",
+          odds: "1.945",
+          reasons: [
+            ["", "BKN 近 10 場 DRTG 126.6 是聯盟最差，整季 120.6（第 29）。"],
+            ["", "CHI 近 10 場 ORTG 117.5（第 5），場均 117.2 分（第 3）。"],
+            ["", "CHI 近 5 場 4-1，BKN 近 10 場 3-7。"]
+          ],
+          counter: "CHI 主場只有 4-7，整季 DRTG 118.8（第 26）。BKN 打客場反而比較好，最近 4 個客場 3-1，還在客場贏過 OKC。",
+          en: {
+            pick: "CHI -3.5",
+            reasons: [
+              ["", "BKN's 126.6 defensive rating over the last 10 is the league's worst; for the season it's 120.6 (29th)."],
+              ["", "CHI's offensive rating over the last 10 is 117.5 (5th), averaging 117.2 points (3rd)."],
+              ["", "CHI is 4-1 over the last 5, while BKN is 3-7 over the last 10."]
+            ],
+            counter: "CHI is only 4-7 at home with a 118.8 defensive rating this season (26th). BKN has actually played better on the road: 3-1 in its last 4 road games, including a win at OKC."
+          }
+        },
+        "GSW@NOP": {
+          pick: "小 231.5",
+          odds: "1.93",
+          reasons: [
+            ["", "GSW 最近 6 個客場總分都在 231.5 以下（223、208、209、210、224、210）。"],
+            ["", "GSW 近 10 場場均只得 100.5 分，聯盟最低，近 10 場 ORTG 104.3 也是第 30。"],
+            ["", "GSW 近 5 場 DRTG 110.2（第 9）。"]
+          ],
+          counter: "NOP 整季失分 120.8（第 29），節奏第 5（99.8）。NOP 最近 7 個主場有 4 場總分超過 231.5（256、253、242、252）。",
+          en: {
+            pick: "Total Under 231.5",
+            reasons: [
+              ["", "GSW's last 6 road games all had a total under 231.5 (223, 208, 209, 210, 224, 210)."],
+              ["", "GSW averages only 100.5 points over the last 10, the lowest in the league, and its 104.3 offensive rating over that span is also 30th."],
+              ["", "GSW's defensive rating over the last 5 is 110.2 (9th)."]
+            ],
+            counter: "NOP allows 120.8 per game this season (29th) and has the 5th-fastest pace (99.8). 4 of NOP's last 7 home games had a total over 231.5 (256, 253, 242, 252)."
           }
         }
       }

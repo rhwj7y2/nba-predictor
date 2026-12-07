@@ -1741,12 +1741,12 @@
   // 一張留言卡片：標題 + 輸入框 + 留言列表。輸入框只建一次，之後只更新列表，不會因為讀到新留言就把你打到一半的字洗掉
   // 賽前分析的「結果」不用手填：比賽打完用最終比分自動判定
   var TEAM_ALIAS = { WSH: "WAS", GS: "GSW", NY: "NYK", SA: "SAS", NO: "NOP", UTAH: "UTA", PHO: "PHX", BRK: "BKN", CHO: "CHA" };  // 手寫時可能用的另一種縮寫
-  // pick = 「選擇」的中文寫法：總分大 231.5 / PHI 小 120.5 / NYK 不讓分 / MEM +6.5。回傳 ✅ / ❌ / ➖（剛好等於盤口）/ ""（還沒打完，或看不懂這種寫法）
+  // pick = 「選擇」的中文寫法：總分大 231.5（也可以只寫「大 231.5」）/ PHI 小 120.5 / NYK 不讓分 / MEM +6.5。回傳 ✅ / ❌ / ➖（剛好等於盤口）/ ""（還沒打完，或看不懂這種寫法）
   function gradePick(g, pick) {
     if (!g || g.s !== "F" || g.as == null) return "";
     var s = String(pick).trim().replace(/−/g, "-"), m, diff;  // 手寫的減號可能是「−」
     var pts = function (x) { var k = TEAM_ALIAS[x] || x; return k === g.a ? g.as : k === g.h ? g.hs : null; };
-    if ((m = s.match(/^總分\s*(大|小)\s*(\d+(?:\.\d+)?)$/))) diff = (g.as + g.hs - Number(m[2])) * (m[1] === "大" ? 1 : -1);
+    if ((m = s.match(/^(?:總分)?\s*(大|小)\s*(\d+(?:\.\d+)?)$/))) diff = (g.as + g.hs - Number(m[2])) * (m[1] === "大" ? 1 : -1);
     else if ((m = s.match(/^([A-Z]+)\s*(大|小)\s*(\d+(?:\.\d+)?)$/)) && pts(m[1]) != null) diff = (pts(m[1]) - Number(m[3])) * (m[2] === "大" ? 1 : -1);
     else if ((m = s.match(/^([A-Z]+)\s*(不讓分|[+-]\d+(?:\.\d+)?)$/)) && pts(m[1]) != null) diff = 2 * pts(m[1]) - g.as - g.hs + (m[2] === "不讓分" ? 0 : Number(m[2]));  // 自己得分 - 對手得分 + 讓分
     else return "";
