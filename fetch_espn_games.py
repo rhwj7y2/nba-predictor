@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 從 ESPN 抓新球季的比賽資料，寫進資料庫 db/nba.db（資料表說明見 store.py）：
-  games             每場比賽（已完賽的、還沒打的都有）：比分、各節得分、開賽時間、備註。每次更新，變動過的比賽就覆寫（賽程會改期、盃賽決賽的兩隊要打完四強才知道）
+  games             每場比賽（已完賽的、還沒打的都有）：比分、各節得分、開賽時間、備註。每次更新，變動過的比賽就覆寫（賽程會改期、盃賽決賽的兩隊要打完四強才知道）；ESPN 撤掉的「待定 vs 待定」佔位會刪掉
   team_box          已完賽比賽每隊的出手/罰球/籃板/失誤（算本季 PACE 用）。已經抓過的場次不會再抓，所以第一次跑要幾分鐘，之後每次只抓新打完的比賽
   player_box        已完賽比賽每位上場球員的上場時間、得分、籃板、助攻、正負值、投籃與三分的命中 / 出手、阻攻（算球員分級、輪替陣容、全聯盟表用）。一樣是增量
   odds              賭盤紀錄（DraftKings 的開盤與收盤）
@@ -112,6 +112,16 @@ def far_day_is_fresh(conn, d, today, now):
     return bool(row) and now - datetime.fromisoformat(row[0]) < timedelta(hours=FAR_REFRESH_HOURS)
 
 
+def drop_stale_placeholders(conn, d, rows):
+    """盃賽的「待定 vs 待定」佔位：隊伍決定後 ESPN 常常另開新的比賽編號，舊佔位就不在這天的清單裡了 -> 刪掉，不然會一直留在賽程上。
+    只刪兩隊都待定的列，有隊伍的比賽一律不刪；萬一 ESPN 之後又列出來，下次更新會再寫回來。"""
+    ids = [r["id"] for r in rows]
+    sql = "DELETE FROM games WHERE date = ? AND away IS NULL AND home IS NULL AND id NOT IN ({})".format(",".join("?" * len(ids)))
+    n = conn.execute(sql, [d.isoformat()] + ids).rowcount
+    if n:
+        print(f"{d}：清掉 {n} 筆 ESPN 已經撤掉的「待定」佔位")
+
+
 def fetch_games(conn, first, last):
     today, now = date.today(), datetime.now(timezone.utc)
     d, n_days, n_games, failed = first, 0, 0, []
@@ -120,6 +130,7 @@ def fetch_games(conn, first, last):
             try:
                 rows = games_of_day(d)
                 store.upsert_games(conn, rows)
+                drop_stale_placeholders(conn, d, rows)
                 if d > today + timedelta(days=FAR_DAYS):
                     conn.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fetched:{d.isoformat()}", now.isoformat(timespec="seconds")))
                 n_games += len(rows)
