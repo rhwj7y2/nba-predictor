@@ -1370,6 +1370,48 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-09": {
+      games: {
+        "BOS@ATL": {
+          pick: "BOS 小 111.5",
+          odds: "1.875",
+          reasons: [
+            ["", "BOS 近 10 場只有 3 場超過 111.5，近 10 場 ORTG 110.6（聯盟第 27）。"],
+            ["", "ATL 近 10 場 DRTG 106.4 是聯盟第 1，近 10 場只失 106.1 分（第 5）。"],
+            ["", "BOS 整季節奏 95.3（聯盟第 29），回合少，比較難得分。"]
+          ],
+          counter: "BOS 3 連勝，最近兩個客場得了 125、117 分。ATL 整季節奏聯盟第 2（100.8）。總分線從開盤 207.5 漲到 217.5，市場看好這場會開出比較多分。",
+          en: {
+            pick: "BOS Under 111.5",
+            reasons: [
+              ["", "BOS topped 111.5 in only 3 of its last 10 games, with a 110.6 offensive rating over that span (27th in the league)."],
+              ["", "ATL's 106.4 defensive rating over the last 10 is 1st in the league, and it allowed just 106.1 per game in that span (5th)."],
+              ["", "BOS's pace this season is 95.3 (29th in the league); fewer possessions make scoring harder."]
+            ],
+            counter: "BOS has won 3 straight and scored 125 and 117 in its last two road games. ATL has the league's 2nd-fastest pace this season (100.8). The total line rose from an opening 207.5 to 217.5, so the market expects more points in this game."
+          }
+        },
+        "SAS@MEM": {
+          pick: "MEM +8.5",
+          odds: "1.915",
+          reasons: [
+            ["", "MEM 最近 12 場只有 1 場輸超過 8.5（輸 9）。"],
+            ["", "MEM 防守很硬，近 10 場只失 103.1 分（聯盟第 2），近 5 場 DRTG 107.0（第 2）。"],
+            ["", "SAS 最近 5 個客場只有 1 場贏超過 8.5（贏 16），近 5 場 DRTG 113.5（第 15），防守有下滑。"]
+          ],
+          counter: "SAS 整季 19-5，客場 9-2，ORTG 119.4（聯盟第 2），近 5 場場均 119.8 分（第 1）。MEM 進攻低迷，近 5 場只得 99.4 分（第 30），ORTG 106.3（第 29）。",
+          en: {
+            pick: "MEM +8.5",
+            reasons: [
+              ["", "MEM has lost by more than 8.5 only once in its last 12 games (by 9)."],
+              ["", "MEM's defense is tough: it allowed just 103.1 over the last 10 (2nd in the league), with a 107.0 defensive rating over the last 5 (2nd)."],
+              ["", "SAS won by more than 8.5 in only 1 of its last 5 road games (by 16), and its 113.5 defensive rating over the last 5 (15th) shows the defense has slipped."]
+            ],
+            counter: "SAS is 19-5 this season and 9-2 on the road, with a 119.4 offensive rating (2nd in the league) and a league-best 119.8 points per game over the last 5. MEM's offense is struggling: only 99.4 points over the last 5 (30th) and a 106.3 offensive rating (29th)."
+          }
+        }
+      }
     }
   }
 };
