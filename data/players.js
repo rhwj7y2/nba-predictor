@@ -1,6 +1,6 @@
 // 由 build_data.py 自動產生，請勿手改
-window.NBA_PLAYERS = {"asOf":"2026-12-07","teams":{"Atlanta Hawks":[{"n":"Jalen Johnson","gp":19,"pts":20.8,"reb":9.4,"ast":6.5,"pm":-1.1},{"n":"Nickeil Alexander-Walker","gp":22,"pts":20.4,"reb":3.3,"ast":2.8,"pm":1.0},{"n":"CJ McCollum","gp":14,"pts":14.5,"reb":3.1,"ast":3.9,"pm":1.8}],
-"Boston Celtics":[{"n":"Jayson Tatum","gp":21,"pts":26.0,"reb":7.1,"ast":6.9,"pm":6.9},{"n":"Paul George","gp":19,"pts":19.1,"reb":5.3,"ast":3.9,"pm":9.6},{"n":"Payton Pritchard","gp":23,"pts":13.4,"reb":2.9,"ast":4.2,"pm":1.7}],
+window.NBA_PLAYERS = {"asOf":"2026-12-08","teams":{"Atlanta Hawks":[{"n":"Jalen Johnson","gp":20,"pts":20.5,"reb":9.2,"ast":6.4,"pm":-1.4},{"n":"Nickeil Alexander-Walker","gp":23,"pts":20.3,"reb":3.4,"ast":2.9,"pm":0.4},{"n":"CJ McCollum","gp":14,"pts":14.5,"reb":3.1,"ast":3.9,"pm":1.8}],
+"Boston Celtics":[{"n":"Jayson Tatum","gp":22,"pts":26.3,"reb":7.2,"ast":6.7,"pm":6.8},{"n":"Paul George","gp":20,"pts":18.6,"reb":5.2,"ast":3.9,"pm":10.1},{"n":"Payton Pritchard","gp":24,"pts":13.7,"reb":2.9,"ast":4.2,"pm":1.9}],
 "Brooklyn Nets":[{"n":"Julius Randle","gp":22,"pts":22.0,"reb":6.0,"ast":4.6,"pm":-2.7},{"n":"Michael Porter Jr.","gp":21,"pts":20.3,"reb":6.8,"ast":1.9,"pm":-1.9},{"n":"Nolan Traore","gp":14,"pts":12.9,"reb":1.6,"ast":2.7,"pm":-5.4}],
 "Charlotte Hornets":[{"n":"Brandon Miller","gp":19,"pts":19.5,"reb":4.2,"ast":2.8,"pm":-2.7},{"n":"Naz Reid","gp":21,"pts":18.0,"reb":8.2,"ast":2.3,"pm":-5.1},{"n":"Coby White","gp":14,"pts":17.6,"reb":2.6,"ast":3.8,"pm":-3.3}],
 "Chicago Bulls":[{"n":"Norman Powell","gp":13,"pts":20.8,"reb":2.8,"ast":2.4,"pm":-3.6},{"n":"Matas Buzelis","gp":22,"pts":16.0,"reb":4.9,"ast":1.9,"pm":-6.5},{"n":"Jalen Smith","gp":19,"pts":13.7,"reb":7.4,"ast":2.4,"pm":-4.2}],
