@@ -1412,6 +1412,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-11": {
+      games: {
+        "DET@PHI": {
+          pick: "DET +5.5",
+          odds: "1.857",
+          reasons: [
+            ["", "DET 近 10 場只失 101.1 分（聯盟第 1），近 10 場 DRTG 107.5（第 3）。"],
+            ["", "DET 客場 8-3。"],
+            ["", "PHI 近 5 場只得 104.8 分（第 28），近 5 場 ORTG 109.3（第 27），而且 Jaylen Brown 不打。"]
+          ],
+          counter: "DET 少了 Cade 和 Duren，近 5 場只得 105.2 分（第 27）。PHI 主場 10-3。",
+          en: {
+            pick: "DET +5.5",
+            reasons: [
+              ["", "DET allowed just 101.1 per game over the last 10 (1st in the league), with a 107.5 defensive rating in that span (3rd)."],
+              ["", "DET is 8-3 on the road."],
+              ["", "PHI scored only 104.8 per game over the last 5 (28th) with a 109.3 offensive rating (27th), and Jaylen Brown is not playing."]
+            ],
+            counter: "DET is without Cade and Duren and scored only 105.2 per game over the last 5 (27th). PHI is 10-3 at home."
+          }
+        },
+        "CLE@MIA": {
+          pick: "MIA -1.5",
+          odds: "1.922",
+          reasons: [
+            ["", "MIA 主場 8-3，近 10 場 8-2。"],
+            ["", "CLE 近 5 場 DRTG 121.2（第 29），近 10 場 119.8（第 26）。"],
+            ["", "CLE 客場只有 3-7，近 5 場 1-4。"]
+          ],
+          counter: "MIA 上一場輸 IND 28 分（110-138），整季 DRTG 116.6（第 21）。Giannis 和 Klay 出賽成疑。",
+          en: {
+            pick: "MIA -1.5",
+            reasons: [
+              ["", "MIA is 8-3 at home and 8-2 over the last 10."],
+              ["", "CLE's defensive rating is 121.2 over the last 5 (29th) and 119.8 over the last 10 (26th)."],
+              ["", "CLE is only 3-7 on the road and 1-4 over the last 5."]
+            ],
+            counter: "MIA lost its last game to IND by 28 (110-138), and its defensive rating this season is 116.6 (21st). Giannis and Klay are questionable."
+          }
+        },
+        "OKC@PHX": {
+          pick: "PHX +3.5",
+          odds: "1.913",
+          reasons: [
+            ["", "OKC 近 5 場 1-4，近 10 場 3-7，目前 2 連敗。"],
+            ["", "OKC 近 5 場 DRTG 118.8（第 24），近 10 場 118.0（第 24）。"],
+            ["", "OKC 客場 5-8，最近 7 個客場只有 2 場贏超過 3.5。"]
+          ],
+          counter: "PHX 近 5 場也是 1-4，近 5 場只得 106.8 分（第 24），主場只有 6-6。OKC 近 10 場 ORTG 116.9（第 6），進攻還不錯。",
+          en: {
+            pick: "PHX +3.5",
+            reasons: [
+              ["", "OKC is 1-4 over the last 5, 3-7 over the last 10, and has lost 2 straight."],
+              ["", "OKC's defensive rating is 118.8 over the last 5 (24th) and 118.0 over the last 10 (24th)."],
+              ["", "OKC is 5-8 on the road and won by more than 3.5 in only 2 of its last 7 road games."]
+            ],
+            counter: "PHX is also 1-4 over the last 5, scoring only 106.8 per game in that span (24th), and is just 6-6 at home. OKC's offensive rating over the last 10 is 116.9 (6th), so its offense is still decent."
+          }
+        },
+        "DEN@GSW": {
+          pick: "小 231.5",
+          odds: "1.947",
+          reasons: [
+            ["", "GSW 近 10 場場均只得 101.7 分，聯盟最低，近 10 場 ORTG 104.5 也是第 30。"],
+            ["", "DEN 近 5 場只得 108.4 分（第 21），近 5 場 ORTG 111.1（第 23）。"],
+            ["", "GSW 最近 5 個主場只有 1 場總分超過 231.5（225、175、239、208、224）。"]
+          ],
+          counter: "DEN 近 10 場 DRTG 117.1（第 23），防守不好。GSW 近 5 場節奏 100.3（第 2），上一場打 NOP 總分 239。",
+          en: {
+            pick: "Total Under 231.5",
+            reasons: [
+              ["", "GSW averages only 101.7 points over the last 10, the lowest in the league, and its 104.5 offensive rating over that span is also 30th."],
+              ["", "DEN scored only 108.4 per game over the last 5 (21st), with a 111.1 offensive rating (23rd)."],
+              ["", "Only 1 of GSW's last 5 home games had a total over 231.5 (225, 175, 239, 208, 224)."]
+            ],
+            counter: "DEN's defensive rating over the last 10 is 117.1 (23rd), so its defense is poor. GSW's pace over the last 5 is 100.3 (2nd), and its last game against NOP had a total of 239."
+          }
+        },
+        "UTA@LAL": {
+          pick: "LAL 大 114.5",
+          odds: "1.87",
+          reasons: [
+            ["", "LAL 整季場均 117.3 分（第 4），ORTG 118.9（第 3）。"],
+            ["", "UTA 整季失分 114.8（第 21）。"],
+            ["", "UTA 近 5 場節奏 99.8（第 4），回合多，比較容易得分。"]
+          ],
+          counter: "Luka 不打。LAL 最近 5 場只有 2 場超過 114.5（96、103、105、129、117）。",
+          en: {
+            pick: "LAL Over 114.5",
+            reasons: [
+              ["", "LAL averages 117.3 points this season (4th) with a 118.9 offensive rating (3rd)."],
+              ["", "UTA allows 114.8 per game this season (21st)."],
+              ["", "UTA's pace over the last 5 is 99.8 (4th); more possessions make it easier to score."]
+            ],
+            counter: "Luka is not playing. LAL topped 114.5 in only 2 of its last 5 games (96, 103, 105, 129, 117)."
+          }
+        }
+      }
     }
   }
 };
