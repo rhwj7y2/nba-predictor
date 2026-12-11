@@ -1511,6 +1511,29 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-12": {
+      games: {
+        "SAS@BOS": {
+          pick: "BOS 大 106.5",
+          odds: "1.90",
+          reasons: [
+            ["", "BOS 最近 4 場有 3 場超過 106.5（125、105、117、111）。"],
+            ["", "BOS 進攻回溫，近 5 場 ORTG 116.4（第 13），近 10 場只有 111.1（第 26）。"],
+            ["", "SAS 防守最近變鬆，近 5 場 DRTG 113.0（第 11），整季是 108.3（第 3）。"]
+          ],
+          counter: "BOS 節奏聯盟第 28，回合少。SAS 整季只失 106.8 分（第 5），而且 Wemby 如果上場，護框很強。",
+          en: {
+            pick: "BOS Over 106.5",
+            reasons: [
+              ["", "BOS topped 106.5 in 3 of its last 4 games (125, 105, 117, 111)."],
+              ["", "BOS's offense is warming up: a 116.4 offensive rating over the last 5 (13th), versus only 111.1 over the last 10 (26th)."],
+              ["", "SAS's defense has loosened lately: a 113.0 defensive rating over the last 5 (11th), against 108.3 for the season (3rd)."]
+            ],
+            counter: "BOS's pace is 28th in the league, so there are fewer possessions. SAS allows just 106.8 per game this season (5th), and if Wemby plays, his rim protection is strong."
+          }
+        }
+      }
     }
   }
 };
