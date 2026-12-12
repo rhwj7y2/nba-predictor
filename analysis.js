@@ -1534,6 +1534,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-13": {
+      games: {
+        "MIL@MEM": {
+          pick: "MEM 小 117.5",
+          odds: "1.87",
+          reasons: [
+            ["", "MEM 近 5 場只得 94.8 分，ORTG 101.4，兩項都是聯盟第 30。"],
+            ["", "MEM 最近 5 場都沒超過 102 分（91、102、89、97、95）。"],
+            ["", "MEM 近 10 場只有 1 場超過 117.5。"]
+          ],
+          counter: "MIL 防守聯盟最差，整季 DRTG 121.1（第 30），近 5 場 122.8（第 29）。MEM 近 5 場的對手有 3 隊是前 10 的防守（SAS、DET、POR）。",
+          en: {
+            pick: "MEM Under 117.5",
+            reasons: [
+              ["", "MEM scored only 94.8 per game over the last 5 with a 101.4 offensive rating, both 30th in the league."],
+              ["", "MEM didn't top 102 in any of its last 5 games (91, 102, 89, 97, 95)."],
+              ["", "MEM topped 117.5 in only 1 of its last 10 games."]
+            ],
+            counter: "MIL has the league's worst defense: a 121.1 defensive rating this season (30th) and 122.8 over the last 5 (29th). 3 of MEM's last 5 opponents were top-10 defenses (SAS, DET, POR)."
+          }
+        },
+        "CHA@WAS": {
+          pick: "CHA 小 109.5",
+          odds: "1.87",
+          reasons: [
+            ["", "CHA 整季場均只得 102.7 分，聯盟第 30。"],
+            ["", "CHA 節奏聯盟最慢，整季 94.0，近 5 場 91.8，都是第 30。"],
+            ["", "CHA 最近 6 個客場有 4 場沒超過 109.5（96、105、114、97、99、111）。"]
+          ],
+          counter: "CHA 近 5 場進攻回溫，場均 108.8 分（第 20），ORTG 118.5（第 10），近 5 場有 3 場超過 109.5。WAS 整季 DRTG 117.5（第 23），CHA 12/1 對 WAS 得了 115 分。",
+          en: {
+            pick: "CHA Under 109.5",
+            reasons: [
+              ["", "CHA averages only 102.7 points this season, 30th in the league."],
+              ["", "CHA has the league's slowest pace: 94.0 this season and 91.8 over the last 5, both 30th."],
+              ["", "CHA didn't top 109.5 in 4 of its last 6 road games (96, 105, 114, 97, 99, 111)."]
+            ],
+            counter: "CHA's offense has warmed up over the last 5: 108.8 per game (20th) with a 118.5 offensive rating (10th), topping 109.5 in 3 of those 5 games. WAS's defensive rating this season is 117.5 (23rd), and CHA scored 115 against WAS on 12/1."
+          }
+        },
+        "ORL@PHI": {
+          pick: "ORL +3.5",
+          odds: "1.897",
+          reasons: [
+            ["", "ORL 客場 10-4，最近 7 個客場 6-1。"],
+            ["", "ORL 近 5 場只失 99.8 分（聯盟第 1），近 5 場 DRTG 108.4（第 4）。"],
+            ["", "PHI 近 5 場只得 101.2 分（第 29），ORTG 106.9（第 27）。"]
+          ],
+          counter: "PHI 主場 10-4。ORL 整季場均只得 107.9 分（第 28）。",
+          en: {
+            pick: "ORL +3.5",
+            reasons: [
+              ["", "ORL is 10-4 on the road and 6-1 in its last 7 road games."],
+              ["", "ORL allowed only 99.8 per game over the last 5 (1st in the league), with a 108.4 defensive rating in that span (4th)."],
+              ["", "PHI scored only 101.2 per game over the last 5 (29th) with a 106.9 offensive rating (27th)."]
+            ],
+            counter: "PHI is 10-4 at home. ORL averages only 107.9 points this season (28th)."
+          }
+        },
+        "GSW@CLE": {
+          pick: "GSW +3.5",
+          odds: "1.894",
+          reasons: [
+            ["", "CLE 近 5 場 1-4，近 10 場 3-7，目前 2 連敗。"],
+            ["", "CLE 防守聯盟最差，近 5 場 DRTG 123.7、近 10 場 122.1，都是第 30。"],
+            ["", "CLE 近 5 場只得 107.2 分（第 22），ORTG 108.8（第 26）。"]
+          ],
+          counter: "GSW 客場只有 3-8，最近 7 個客場的對手每場都得 115 分以上。GSW 近 10 場 ORTG 110.1（第 28）。",
+          en: {
+            pick: "GSW +3.5",
+            reasons: [
+              ["", "CLE is 1-4 over the last 5, 3-7 over the last 10, and has lost 2 straight."],
+              ["", "CLE has the league's worst defense lately: a 123.7 defensive rating over the last 5 and 122.1 over the last 10, both 30th."],
+              ["", "CLE scored only 107.2 per game over the last 5 (22nd) with a 108.8 offensive rating (26th)."]
+            ],
+            counter: "GSW is only 3-8 on the road, and opponents scored 115 or more in each of its last 7 road games. GSW's offensive rating over the last 10 is 110.1 (28th)."
+          }
+        },
+        "ATL@POR": {
+          pick: "小 228.5",
+          odds: "1.922",
+          reasons: [
+            ["", "POR 最近 5 場總分都在 228.5 以下（221、217、227、190、224）。"],
+            ["", "POR 近 5 場只得 103.4 分（第 27），ORTG 104.6（第 29）。"],
+            ["", "ATL 近 10 場 DRTG 106.8（第 2），近 10 場只失 104.7 分（第 4）。"]
+          ],
+          counter: "ATL 整季節奏第 2（100.6），POR 近 5 場節奏第 6，回合多。",
+          en: {
+            pick: "Total Under 228.5",
+            reasons: [
+              ["", "POR's last 5 games all had a total under 228.5 (221, 217, 227, 190, 224)."],
+              ["", "POR scored only 103.4 per game over the last 5 (27th) with a 104.6 offensive rating (29th)."],
+              ["", "ATL's defensive rating over the last 10 is 106.8 (2nd), and it allowed just 104.7 per game in that span (4th)."]
+            ],
+            counter: "ATL has the league's 2nd-fastest pace this season (100.6), and POR's pace over the last 5 is 6th, so there will be plenty of possessions."
+          }
+        }
+      }
     }
   }
 };
