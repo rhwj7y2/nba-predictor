@@ -1633,6 +1633,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-14": {
+      games: {
+        "BOS@BKN": {
+          pick: "BOS -8.5",
+          odds: "1.955",
+          reasons: [
+            ["", "BOS 近 10 場 DRTG 106.4 是聯盟第 1，近 10 場只失 101.9 分（第 2）。"],
+            ["", "BKN 主場只有 2-7。"],
+            ["", "BKN 整季 DRTG 119.2（第 28），近 10 場 120.4（第 28）。"]
+          ],
+          counter: "BKN 近 5 場 4-1，目前 3 連勝，近 5 場 ORTG 120.3（第 6），防守也回到 DRTG 113.2（第 12）。BOS 近 10 場只得 106.4 分（第 25），不容易大勝。",
+          en: {
+            pick: "BOS -8.5",
+            reasons: [
+              ["", "BOS's 106.4 defensive rating over the last 10 is 1st in the league, and it allowed only 101.9 per game in that span (2nd)."],
+              ["", "BKN is only 2-7 at home."],
+              ["", "BKN's defensive rating is 119.2 this season (28th) and 120.4 over the last 10 (28th)."]
+            ],
+            counter: "BKN is 4-1 over the last 5 with 3 straight wins, a 120.3 offensive rating over that span (6th), and its defense is back to a 113.2 rating (12th). BOS scored only 106.4 per game over the last 10 (25th), so a blowout is unlikely."
+          }
+        },
+        "TOR@OKC": {
+          pick: "大 221.5",
+          odds: "1.915",
+          reasons: [
+            ["", "TOR 最近 5 場總分都超過 221.5（249、228、229、233、223）。"],
+            ["", "OKC 近 10 場有 8 場總分超過 221.5。"],
+            ["", "兩隊防守都差，TOR 近 5 場 DRTG 118.4（第 25），OKC 近 10 場 119.4（第 26）。"]
+          ],
+          counter: "OKC 近 5 場節奏 94.2（第 26），TOR 近 10 場 93.8（第 28），是「慢節奏選大分」的組合，這個組合我們一直在輸。",
+          en: {
+            pick: "Total Over 221.5",
+            reasons: [
+              ["", "TOR's last 5 games all had a total over 221.5 (249, 228, 229, 233, 223)."],
+              ["", "8 of OKC's last 10 games had a total over 221.5."],
+              ["", "Both defenses are poor: TOR's defensive rating over the last 5 is 118.4 (25th), and OKC's over the last 10 is 119.4 (26th)."]
+            ],
+            counter: "OKC's pace over the last 5 is 94.2 (26th) and TOR's over the last 10 is 93.8 (28th). This is the \"slow pace, pick the over\" combination, which we keep losing."
+          }
+        },
+        "DET@IND": {
+          pick: "DET +1.5",
+          odds: "1.935",
+          reasons: [
+            ["", "DET 客場 9-3。"],
+            ["", "DET 近 10 場只失 101.1 分（聯盟第 1），近 10 場 DRTG 107.1（第 2）。"],
+            ["", "IND 主場 4-7。"]
+          ],
+          counter: "DET 近 10 場只得 106.1 分（第 27）。IND 近 5 場場均 120.2 分（第 4），ORTG 122.6（第 3）。",
+          en: {
+            pick: "DET +1.5",
+            reasons: [
+              ["", "DET is 9-3 on the road."],
+              ["", "DET allowed only 101.1 per game over the last 10 (1st in the league), with a 107.1 defensive rating in that span (2nd)."],
+              ["", "IND is 4-7 at home."]
+            ],
+            counter: "DET scored only 106.1 per game over the last 10 (27th). IND averages 120.2 over the last 5 (4th) with a 122.6 offensive rating (3rd)."
+          }
+        },
+        "HOU@CHI": {
+          pick: "HOU 大 118.5",
+          odds: "1.87",
+          reasons: [
+            ["", "HOU 近 10 場場均 119.3 分，ORTG 123.5，都是聯盟第 1。"],
+            ["", "HOU 近 5 場有 4 場超過 118.5（131、110、119、121、127）。"],
+            ["", "HOU 最近 5 個客場有 4 場超過 118.5（147、110、119、124、127）。"]
+          ],
+          counter: "CHI 最近 5 個主場的對手都沒超過 118.5（108、107、117、116、118）。HOU 節奏 96.7（第 24）。",
+          en: {
+            pick: "HOU Over 118.5",
+            reasons: [
+              ["", "HOU averages 119.3 over the last 10 with a 123.5 offensive rating, both 1st in the league."],
+              ["", "HOU topped 118.5 in 4 of its last 5 games (131, 110, 119, 121, 127)."],
+              ["", "HOU topped 118.5 in 4 of its last 5 road games (147, 110, 119, 124, 127)."]
+            ],
+            counter: "None of CHI's last 5 home opponents topped 118.5 (108, 107, 117, 116, 118). HOU's pace is 96.7 (24th)."
+          }
+        },
+        "LAC@SAS": {
+          pick: "SAS -6.5",
+          odds: "1.905",
+          reasons: [
+            ["", "LAC 客場 1-11，近 10 場 1-9，目前 3 連敗。"],
+            ["", "LAC 近 10 場只得 106.3 分（第 26），ORTG 109.1（第 29）。"],
+            ["", "SAS 主場 10-3，近 10 場 8-2。"]
+          ],
+          counter: "LAC 近 10 場有 5 場輸不到 6.5 分或贏球。SAS 近 5 場 DRTG 113.0（第 10），比整季差。",
+          en: {
+            pick: "SAS -6.5",
+            reasons: [
+              ["", "LAC is 1-11 on the road, 1-9 over the last 10, and has lost 3 straight."],
+              ["", "LAC scored only 106.3 per game over the last 10 (26th) with a 109.1 offensive rating (29th)."],
+              ["", "SAS is 10-3 at home and 8-2 over the last 10."]
+            ],
+            counter: "In 5 of its last 10 games, LAC either won or lost by less than 6.5. SAS's defensive rating over the last 5 is 113.0 (10th), worse than its season mark."
+          }
+        }
+      }
     }
   }
 };
