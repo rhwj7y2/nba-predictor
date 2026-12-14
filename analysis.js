@@ -1732,6 +1732,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-15": {
+      games: {
+        "PHI@ORL": {
+          pick: "PHI 不讓分",
+          odds: "1.798",
+          reasons: [
+            ["", "ORL 主場只有 1-7。"],
+            ["", "PHI 客場 8-3。"],
+            ["", "ORL 本季場均只得 108.3 分（第 28）。"]
+          ],
+          counter: "PHI 目前 3 連敗，近 5 場只得 102.6 分（聯盟第 30），12/13 還在主場輸 ORL 18 分（100-118）。ORL 近 5 場只失 101.6 分（第 3），DRTG 108.9（第 4）。",
+          en: {
+            pick: "PHI Moneyline",
+            reasons: [
+              ["", "ORL is only 1-7 at home."],
+              ["", "PHI is 8-3 on the road."],
+              ["", "ORL averages only 108.3 points this season (28th)."]
+            ],
+            counter: "PHI has lost 3 straight and scored only 102.6 per game over the last 5 (30th in the league), and lost to ORL by 18 at home on 12/13 (100-118). ORL allowed only 101.6 per game over the last 5 (3rd) with a 108.9 defensive rating (4th)."
+          }
+        },
+        "GSW@MEM": {
+          pick: "MEM +1.5",
+          odds: "1.865",
+          reasons: [
+            ["", "GSW 最近 5 個客場只有 1 場贏超過 1.5（−22、−28、−22、+1、+10）。"],
+            ["", "MEM 近 5 場 DRTG 104.5 是聯盟第 1，近 10 場只失 102.4 分（第 2）。"],
+            ["", "GSW 近 10 場 ORTG 111.9（第 21）。"]
+          ],
+          counter: "GSW 近 5 場 4-1，目前 3 連勝，近 5 場場均 118.6 分（第 4）。MEM 近 5 場只得 103.0 分（第 29）。",
+          en: {
+            pick: "MEM +1.5",
+            reasons: [
+              ["", "GSW won by more than 1.5 in only 1 of its last 5 road games (−22, −28, −22, +1, +10)."],
+              ["", "MEM's 104.5 defensive rating over the last 5 is 1st in the league, and it allowed only 102.4 per game over the last 10 (2nd)."],
+              ["", "GSW's offensive rating over the last 10 is 111.9 (21st)."]
+            ],
+            counter: "GSW is 4-1 over the last 5 with 3 straight wins, averaging 118.6 in that span (4th). MEM scored only 103.0 per game over the last 5 (29th)."
+          }
+        },
+        "MIA@CHI": {
+          pick: "CHI +8.5",
+          odds: "1.915",
+          reasons: [
+            ["", "MIA 最近 5 個客場沒有一場贏超過 8.5（+6、−7、+3、+5、−28）。"],
+            ["", "CHI 近 10 場 6-4。"],
+            ["", "MIA 客場只有 6-5。"]
+          ],
+          counter: "CHI 背靠背，昨天才打完 HOU。CHI 主場 5-8，最近 5 個主場有 2 場輸超過 8.5（−12、−27）。",
+          en: {
+            pick: "CHI +8.5",
+            reasons: [
+              ["", "MIA didn't win by more than 8.5 in any of its last 5 road games (+6, −7, +3, +5, −28)."],
+              ["", "CHI is 6-4 over the last 10."],
+              ["", "MIA is only 6-5 on the road."]
+            ],
+            counter: "CHI is on a back-to-back after playing HOU yesterday. CHI is 5-8 at home and lost by more than 8.5 in 2 of its last 5 home games (−12, −27)."
+          }
+        },
+        "NYK@HOU": {
+          pick: "HOU -4.5",
+          odds: "1.964",
+          reasons: [
+            ["", "HOU 主場 13-1。"],
+            ["", "HOU 最近 5 個主場都贏超過 4.5（+12、+38、+5、+5、+11）。"],
+            ["", "NYK 近 5 場 1-4，近 5 場 DRTG 117.0（第 25）。"]
+          ],
+          counter: "HOU 背靠背，昨天在 CHI 輸 8 分（107-115）。NYK 本季場均失分 106.2，聯盟第 2。那 5 個主場有 2 場只贏 5 分，剛好過線。",
+          en: {
+            pick: "HOU -4.5",
+            reasons: [
+              ["", "HOU is 13-1 at home."],
+              ["", "HOU won by more than 4.5 in each of its last 5 home games (+12, +38, +5, +5, +11)."],
+              ["", "NYK is 1-4 over the last 5 with a 117.0 defensive rating in that span (25th)."]
+            ],
+            counter: "HOU is on a back-to-back and lost by 8 at CHI yesterday (107-115). NYK allows 106.2 per game this season, 2nd in the league. 2 of those 5 home wins were by only 5, just past the line."
+          }
+        },
+        "NOP@LAL": {
+          pick: "LAL 小 117.5",
+          odds: "1.87",
+          reasons: [
+            ["", "LAL 近 10 場只有 3 場超過 117.5（118、129、119）。"],
+            ["", "LAL 近 10 場場均 109.9 分（第 16），ORTG 112.4（第 19）。"],
+            ["", "LAL 近 5 場有 3 場沒超過 117.5（117、105、103）。"]
+          ],
+          counter: "NOP 近 5 場節奏 100.4（第 3），近 5 場失 117.0 分（第 25）。NOP 背靠背。",
+          en: {
+            pick: "LAL Under 117.5",
+            reasons: [
+              ["", "LAL topped 117.5 in only 3 of its last 10 games (118, 129, 119)."],
+              ["", "LAL averages 109.9 over the last 10 (16th) with a 112.4 offensive rating (19th)."],
+              ["", "3 of LAL's last 5 games didn't top 117.5 (117, 105, 103)."]
+            ],
+            counter: "NOP's pace over the last 5 is 100.4 (3rd) and it allowed 117.0 per game in that span (25th). NOP is on a back-to-back."
+          }
+        }
+      }
     }
   }
 };
