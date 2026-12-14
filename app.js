@@ -914,9 +914,9 @@
   }
 
   // 還沒開賽的比賽頁：本季輪替陣容球員 = 本季場均上場時間超過 ROTATION_MIN 分鐘的球員（資料在 data/player_tiers.js，每人有 mn = 場均上場分鐘），
-  // 而且出賽場數要超過球隊已打場數的 50%（剛傷癒、剛傷倒的人樣本太小不算）；依場均得分高到低排。
+  // 不看出賽場數（缺陣很久的球星也要看得到數據）；依場均得分高到低排。
   // 人數多，兩隊放一起太擠，所以跟「最近五場戰績」一樣用按鈕選要看哪一隊（左邊客隊、右邊主隊，換一場比賽回到客隊）；
-  // 每人兩行：名字、場均上場 / 得分 / 籃板 / 助攻 / 投籃命中率 / 三分命中率 / 正負值（命中率是本季總命中 ÷ 總出手）
+  // 每人兩行：名字、出賽場數（場數少的人平均只能參考）/ 場均上場 / 得分 / 籃板 / 助攻 / 投籃命中率 / 三分命中率 / 正負值（命中率是本季總命中 ÷ 總出手）
   var ROTATION_MIN = 12;
   var playersSide = "a", playersKey = "", playersCtx = null;
   var playersInj = {}, playersInjToken = 0;  // 球員編號 -> { cls, text, note }：現在的傷病狀態（ESPN 即時抓，跟傷病名單卡片同一份資料）
@@ -948,17 +948,17 @@
 
   function rotationOf(k) {
     var TR = window.NBA_PLAYER_TIERS && window.NBA_PLAYER_TIERS.teams;
-    var gp = (T[k] && T[k].gp) || 0;
-    return ((TR && TR[k]) || []).filter(function (p) { return p.mn > ROTATION_MIN && p.gp > gp / 2; });  // 場均上場超過 12 分鐘，而且出賽場數超過球隊已打場數的 50%
+    return ((TR && TR[k]) || []).filter(function (p) { return p.mn > ROTATION_MIN; });  // 場均上場超過 12 分鐘（打過幾場都算）
   }
 
   function rotationRow(p, color) {
+    var en = window.NBA_LANG === "en";  // 一排 8 欄很窄：英文版籃板、助攻用縮寫，字才不會疊在一起
     var dash = function (v) { return v == null ? "—" : f1(v); };  // 沒出手過（命中率算不出來）顯示 —
     var inj = playersInj[p.id];  // 現在有傷病狀態的人：名字下面多一行小標籤（獨立一行，名字不會被推歪）
     return '<div class="rp-row"><div class="pl-name" style="color:' + color + '">' + esc(p.n) + "</div>" +
       (inj ? '<div class="rp-inj"><span class="inj-st ' + inj.cls + '">' + esc(inj.text) + "</span>" + (inj.note ? '<span class="rp-injd">' + inj.note + "</span>" : "") + "</div>" : "") +
       '<div class="pl-stats rp-stats">' +
-      plStat("上場", f1(p.mn)) + plStat("得分", f1(p.pts)) + plStat("籃板", f1(p.reb)) + plStat("助攻", f1(p.ast)) +
+      plStat("出賽", p.gp) + plStat("上場", f1(p.mn)) + plStat("得分", f1(p.pts)) + plStat(en ? "REB" : "籃板", f1(p.reb)) + plStat(en ? "AST" : "助攻", f1(p.ast)) +
       plStat("投籃%", dash(p.fg)) + plStat("三分%", dash(p.tp)) + plStat("+/-", sgn(p.pm), p.pm > 0 ? "pos" : p.pm < 0 ? "neg" : "") + "</div></div>";
   }
 
@@ -985,10 +985,16 @@
     loadPlayersInj();  // 傷病註記要等 ESPN 回來才有，回來後重畫一次
   }
 
-  // ---------- 最近五場戰績（還沒開賽的比賽頁；放在本季輪替陣容球員下面，預設收起） ----------
+  // ---------- 最近戰績（還沒開賽的比賽頁；放在本季輪替陣容球員下面，預設收起；可以選看 5～10 場） ----------
   // 資料在賽程檔的 recent[隊縮寫]（build_data.py 產生，新到舊）：每場 [台灣日期, 對手縮寫, 1 主場 / 0 客場, 本隊得分, 對手得分, 本隊各節, 對手各節]
   // 兩隊放一起會太擠，所以跟東 / 西區排名一樣用按鈕選要看哪一隊（A = 客隊、B = 主隊）；換一場比賽就回到客隊
   var recentSide = "a", recentKey = "", recentCtx = null;
+  var RECENT_CHOICES = [5, 6, 7, 8, 9, 10], recentN = 5;  // 看幾場：每個人自己選的，記在瀏覽器裡，換比賽、下次打開都沿用
+  var recentVenue = "all";  // "all" = 全部、"same" = 只看和這場一樣的主客場；一樣記在瀏覽器裡
+  try {
+    var savedN = Number(localStorage.getItem("nba-recent-n")); if (RECENT_CHOICES.indexOf(savedN) >= 0) recentN = savedN;
+    if (localStorage.getItem("nba-recent-venue") === "same") recentVenue = "same";
+  } catch (e) { /* 讀不到就用全部、5 場 */ }
 
   // 那場比賽「我們當初的賽前預測比分」（本隊 : 對手；和下面每一節比分表的兩列同一個順序）。賽程只從 11/1 開始有預測，更早的、或算不出來的回傳空字串
   function recentPred(g, myAbbr) {
@@ -1025,24 +1031,35 @@
       '<span class="rc-opp"><span style="color:' + myColor + '">' + myName + "</span> @ " + oppName + '</span><span class="rc-score"><span style="color:' + myColor + '">' + g[3] + "</span> : " + g[4] + "</span></div>" + table + "</div>";  // 每場都寫「本隊 @ 對手」（不分主客場，統一寫法）
   }
 
+  // 一排按鈕（跟選球隊那一排同樣式）：items = [[值, 字, 能不能按]]
+  function recentSeg(cls, label, attr, current, items) {
+    return '<div class="seg ' + cls + '" role="group" aria-label="' + label + '">' + items.map(function (x) {
+      return '<button type="button" class="seg-btn" ' + attr + '="' + x[0] + '" aria-pressed="' + (current === x[0] ? "true" : "false") + '"' + (x[2] === false ? " disabled" : "") + ">" + x[1] + "</button>";
+    }).join("") + "</div>";
+  }
+
   function drawRecent() {
     var c = recentCtx, t = recentSide === "a" ? c.a : c.h, color = recentSide === "a" ? c.aColor : c.hColor;
-    var list = SCHEDULE.recent[t.abbr] || [], wins = 0;
+    var all = SCHEDULE.recent[t.abbr] || [];
+    // 「同客場 / 同主場」＝只看和這場一樣的：客隊只看它的客場、主隊只看它的主場（中立場地沒有主客之分，不給選）
+    var venue = c.neutral ? "all" : recentVenue, atHome = recentSide === "h", place = atHome ? "主場" : "客場";
+    var pool = venue === "same" ? all.filter(function (g) { return !!g[2] === atHome; }) : all;
+    var shown = Math.min(recentN, Math.max(5, pool.length)), list = pool.slice(0, shown), wins = 0;  // 打不到那麼多場就看到已經打的為止
     list.forEach(function (g) { if (g[3] > g[4]) wins++; });
-    var seg = '<div class="seg rc-seg" role="group" aria-label="選擇球隊">' + ["a", "h"].map(function (s) {
-      return '<button type="button" class="seg-btn" data-rc="' + s + '" aria-pressed="' + (recentSide === s ? "true" : "false") + '">' + (s === "a" ? c.a : c.h).zh + "</button>";
-    }).join("") + "</div>";
-    var body = list.length
-      ? '<p class="rc-sum" style="color:' + color + '">' + t.zh + " 近 " + list.length + " 場：" + wins + " 勝 " + (list.length - wins) + " 敗</p>" +
+    var html = recentSeg("rc-seg", "選擇球隊", "data-rc", recentSide, [["a", c.a.zh], ["h", c.h.zh]]) +
+      (c.neutral ? "" : recentSeg("rc-venue", "選擇主客場", "data-rv", venue, [["all", "全部"], ["same", "同" + place]])) +
+      recentSeg("rc-n", "選擇場數", "data-rn", shown, RECENT_CHOICES.map(function (n) { return [n, n, n <= 5 || n <= pool.length]; }));  // 還沒打到那麼多場的數字按不下去
+    html += list.length
+      ? '<p class="rc-sum" style="color:' + color + '">' + t.zh + " 近 " + list.length + " 場" + (venue === "same" ? place : "") + "：" + wins + " 勝 " + (list.length - wins) + " 敗</p>" +
         list.map(function (g) { return recentGameHtml(g, t.zh, color, t.abbr); }).join("")
       : '<p class="rc-sum">' + t.zh + " 還沒有已完賽的比賽</p>";
-    $("recent-card").innerHTML = foldHtml("recent", "最近五場戰績", seg + body);
+    $("recent-card").innerHTML = foldHtml("recent", "最近戰績", html);
   }
 
   function renderRecent(a, h, aColor, hColor) {
     var card = $("recent-card"), R = SCHEDULE && SCHEDULE.recent;
     if (!R || (!(R[a.abbr] || []).length && !(R[h.abbr] || []).length)) { card.hidden = true; return; }  // 舊版資料檔沒有 recent 欄位就不顯示
-    recentCtx = { a: a, h: h, aColor: aColor, hColor: hColor };
+    recentCtx = { a: a, h: h, aColor: aColor, hColor: hColor, neutral: neutral };
     var key = a.abbr + "|" + h.abbr;
     if (key !== recentKey) { recentKey = key; recentSide = "a"; }
     drawRecent();
@@ -2333,6 +2350,13 @@
     });
     // 最近五場戰績卡片：點 A / B 隊按鈕切換要看哪一隊（卡片內容是 JS 畫的，事件掛在卡片上）
     $("recent-card").addEventListener("click", function (e) {
+      var opt = e.target.closest && e.target.closest("[data-rn], [data-rv]");
+      if (opt && recentCtx) {  // 選看幾場 / 全部或同主客場
+        if (opt.hasAttribute("data-rn")) { recentN = Number(opt.getAttribute("data-rn")); try { localStorage.setItem("nba-recent-n", recentN); } catch (err) { /* 存不了就算了 */ } }
+        else { recentVenue = opt.getAttribute("data-rv") === "same" ? "same" : "all"; try { localStorage.setItem("nba-recent-venue", recentVenue); } catch (err) { /* 同上 */ } }
+        drawRecent();
+        return;
+      }
       var b = e.target.closest ? e.target.closest("[data-rc]") : null;
       if (!b || !recentCtx) return;
       recentSide = b.getAttribute("data-rc") === "h" ? "h" : "a";

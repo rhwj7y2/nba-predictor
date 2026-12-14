@@ -465,7 +465,7 @@ a.home-card:hover, a.home-card:focus-visible { border-color: var(--accent); tran
 .rp-inj { margin-top: 3px; text-align: center; line-height: 1.2; }  /* 輪替陣容球員目前的傷病狀態：名字下面獨立一行，名字維持置中不被推歪 */
 .rp-inj .inj-st { font-size: .66rem; padding: 0 7px; }
 .rp-injd { margin-left: 6px; color: var(--muted); font-size: .68rem; }
-.rp-stats { grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 5px; }
+.rp-stats { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 5px; }
 .rp-stats .pl-st b { font-size: .8rem; }
 .rp-stats .pl-st span { font-size: .6rem; white-space: nowrap; }
 @media (max-width: 340px) { .rp-stats .pl-st b { font-size: .74rem; } }
@@ -884,8 +884,12 @@ td:first-child, th:first-child { text-align: left; }
 .ot-cell.ot-cl .ot-od { color: var(--text); }
 @media (max-width: 360px) { .ot-h, .ot-r { column-gap: 4px; } .ot-cell { gap: 5px; } .ot-r { font-size: .86rem; } .ot-cell .ot-ln { min-width: 3.3em; } .ot-cell .ot-od { min-width: 2.4em; } }
 
-/* 最近五場戰績（還沒開賽的比賽頁）：A / B 隊按鈕 + 每場一塊（日期、勝敗、對手、比分，下面是每一節的比分表） */
+/* 最近戰績（還沒開賽的比賽頁）：A / B 隊按鈕 + 全部 / 同主客場 + 場數按鈕 + 每場一塊（日期、勝敗、對手、比分，下面是每一節的比分表） */
 .rc-seg { display: flex; width: max-content; margin: 0 auto 10px; }
+.rc-venue, .rc-n { display: flex; width: max-content; margin: 0 auto 10px; }  /* 選全部 / 同主客場、看幾場 */
+.rc-venue .seg-btn { padding: 4px 14px; }
+.rc-n .seg-btn { min-width: 2.6em; padding: 4px 8px; font-variant-numeric: tabular-nums; }
+.rc-n .seg-btn:disabled { opacity: .35; cursor: default; }
 .rc-sum { margin: 0 0 4px; text-align: center; font-weight: 800; }
 .rc-game { padding: 10px 0; border-top: 1px solid var(--line); }
 .rc-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }

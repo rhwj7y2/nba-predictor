@@ -534,10 +534,13 @@ def build_schedule(conn):
     games.sort(key=lambda x: (x["d"], x["t"], x["a"] or "", x["h"] or ""))
     # 冷門策略的設定（受讓上限、三季回測、樣本外起算日），網頁直接讀，數字只在 dog_rule.py 寫一次
     upset = {"max1": dog_rule.SPREAD_MAX, "max2": dog_rule.SPREAD_MAX2, "win": dog_rule.BACKTEST["win"], "n": dog_rule.BACKTEST["n"], "oos": dog_rule.OOS_FROM}
-    # 每隊最近 5 場已完賽的比賽（還沒開打的比賽頁「最近五場戰績」卡片用，新到舊）：
+    # 每隊最近的已完賽比賽（還沒開打的比賽頁「最近戰績」卡片用；看的人可以選 5～10 場、全部或只看主場 / 客場；新到舊）：
+    # 存到「最近 10 場」「最近 10 個主場」「最近 10 個客場」三種都湊得出來為止
     # recent[隊縮寫] = [[台灣日期, 對手縮寫, 1 主場 / 0 客場, 本隊得分, 對手得分, 本隊各節, 對手各節], ...]；各節 = 每節得分（第 5 個以後是延長賽），沒有就是空陣列。
-    # 不受 SCHEDULE_SHOW_FROM 限制（賽程只從 11/1 開始顯示，但球隊的最近五場可能更早）
+    # 不受 SCHEDULE_SHOW_FROM 限制（賽程只從 11/1 開始顯示，但球隊的最近幾場可能更早）
     recent = defaultdict(list)
+    RECENT_GAMES = 10  # 網頁可選的最大場數（app.js 的 RECENT_CHOICES）
+    venue_count = defaultdict(int)  # (隊, 1 主場 / 0 客場) -> 已經存了幾場
     finals = [g for g in raw_games if g["status"] == "STATUS_FINAL" and g["away"] in TEAMS and g["home"] in TEAMS
               and g["away_pts"] is not None and g["home_pts"] is not None]
     for g in sorted(finals, key=lambda g: g["utc"], reverse=True):
@@ -545,8 +548,10 @@ def build_schedule(conn):
         aq, hq = list(g.get("away_q") or []), list(g.get("home_q") or [])
         for me, opp, home_flag, mp, op, mq, oq in ((g["away"], g["home"], 0, g["away_pts"], g["home_pts"], aq, hq),
                                                     (g["home"], g["away"], 1, g["home_pts"], g["away_pts"], hq, aq)):
-            if len(recent[TEAMS[me][0]]) < 5:
-                recent[TEAMS[me][0]].append([day, TEAMS[opp][0], home_flag, mp, op, mq, oq])
+            abbr = TEAMS[me][0]
+            if len(recent[abbr]) < RECENT_GAMES or venue_count[abbr, home_flag] < RECENT_GAMES:
+                recent[abbr].append([day, TEAMS[opp][0], home_flag, mp, op, mq, oq])
+                venue_count[abbr, home_flag] += 1
     # NBA 盃戰績：cup[隊縮寫] = [勝, 敗]，本季所有打完的盃賽（備註「NBA Cup…」），首頁盃賽卡片用。
     # 不受 SCHEDULE_SHOW_FROM 限制（盃賽 10 月底就開打）
     cup = defaultdict(lambda: [0, 0])
