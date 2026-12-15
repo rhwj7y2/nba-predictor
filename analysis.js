@@ -1831,6 +1831,48 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-16": {
+      games: {
+        "SAS@CLE": {
+          pick: "大 225.5",
+          odds: "1.93",
+          reasons: [
+            ["", "CLE 防守很差，近 10 場 DRTG 123.1（聯盟第 30），近 10 場失 121.1 分（第 29）。"],
+            ["", "SAS 近 10 場場均 116.7 分（第 4），ORTG 117.9（第 6）。"],
+            ["", "CLE 整季節奏 99.1（第 8），回合多。"]
+          ],
+          counter: "CLE 近 5 場只得 104.6 分（第 27），ORTG 106.4（第 29）。DK 機率只有 48.2%，總分線從 227.5 降到 224.5。",
+          en: {
+            pick: "Total Over 225.5",
+            reasons: [
+              ["", "CLE's defense is poor: a 123.1 defensive rating over the last 10 (30th in the league), allowing 121.1 per game (29th)."],
+              ["", "SAS averages 116.7 over the last 10 (4th) with a 117.9 offensive rating (6th)."],
+              ["", "CLE's pace this season is 99.1 (8th), so there are plenty of possessions."]
+            ],
+            counter: "CLE scored only 104.6 per game over the last 5 (27th) with a 106.4 offensive rating (29th). DK's probability is only 48.2%, and the total line dropped from 227.5 to 224.5."
+          }
+        },
+        "DEN@POR": {
+          pick: "POR 大 115.5",
+          odds: "1.87",
+          reasons: [
+            ["", "DEN 近 10 場失 121.2 分，聯盟最多。"],
+            ["", "DEN 近 5 場 DRTG 119.6（第 26），防守沒有回穩。"],
+            ["", "DEN 近 5 場節奏 100.0（第 4），回合多。"]
+          ],
+          counter: "POR 近 5 場 ORTG 105.2（第 30），只得 103.8 分（第 28）。POR 最近 5 場只有 1 場超過 115.5（104、118、88、95、114）。",
+          en: {
+            pick: "POR Over 115.5",
+            reasons: [
+              ["", "DEN allowed 121.2 per game over the last 10, the most in the league."],
+              ["", "DEN's defensive rating over the last 5 is 119.6 (26th), so its defense hasn't stabilized."],
+              ["", "DEN's pace over the last 5 is 100.0 (4th), so there are plenty of possessions."]
+            ],
+            counter: "POR's offensive rating over the last 5 is 105.2 (30th), scoring only 103.8 per game (28th). POR topped 115.5 in only 1 of its last 5 games (104, 118, 88, 95, 114)."
+          }
+        }
+      }
     }
   }
 };
