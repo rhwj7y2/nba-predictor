@@ -1873,6 +1873,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-17": {
+      games: {
+        "WAS@BOS": {
+          pick: "WAS 小 103.5",
+          odds: "1.82",
+          reasons: [
+            ["", "BOS 近 10 場失 102.5 分、DRTG 107.8，都是聯盟第 1。"],
+            ["", "BOS 近 5 場例行賽有 4 場把對手壓在 103.5 以下（99、103、97、105、103）。"],
+            ["", "WAS 近 10 場只得 105.9 分（第 26），ORTG 110.7（第 24）。"]
+          ],
+          counter: "WAS 近 5 場有 3 場超過 103.5（121、115、106、90、103）。BOS 那 5 場有 2 場剛好讓對手得 103，只差半分。",
+          en: {
+            pick: "WAS Under 103.5",
+            reasons: [
+              ["", "BOS has allowed 102.5 per game over the last 10 with a 107.8 defensive rating, both 1st in the league."],
+              ["", "BOS held the opponent under 103.5 in 4 of its last 5 regular-season games (99, 103, 97, 105, 103)."],
+              ["", "WAS scored only 105.9 per game over the last 10 (26th) with a 110.7 offensive rating (24th)."]
+            ],
+            counter: "WAS topped 103.5 in 3 of its last 5 games (121, 115, 106, 90, 103). In 2 of those 5 BOS games the opponent scored exactly 103, just half a point under."
+          }
+        },
+        "GSW@IND": {
+          pick: "IND 大 116.5",
+          odds: "1.83",
+          reasons: [
+            ["", "IND 近 5 場 ORTG 125.4（第 1），場均 123.2 分（第 2）。"],
+            ["", "IND 近 5 場有 4 場超過 116.5（124、127、138、105、122）。"],
+            ["", "GSW 近 5 場失 118.2 分（第 25），DRTG 117.2（第 21）。"]
+          ],
+          counter: "IND 近 10 場只有 6 場超過 116.5，整季場均 113.3 分（第 14）。",
+          en: {
+            pick: "IND Over 116.5",
+            reasons: [
+              ["", "IND's offensive rating over the last 5 is 125.4 (1st), averaging 123.2 points (2nd)."],
+              ["", "IND topped 116.5 in 4 of its last 5 games (124, 127, 138, 105, 122)."],
+              ["", "GSW allowed 118.2 per game over the last 5 (25th) with a 117.2 defensive rating (21st)."]
+            ],
+            counter: "IND topped 116.5 in only 6 of its last 10 games, and averages 113.3 this season (14th)."
+          }
+        },
+        "SAS@TOR": {
+          pick: "SAS 大 109.5",
+          odds: "1.833",
+          reasons: [
+            ["", "SAS 近 10 場有 8 場超過 109.5。"],
+            ["", "TOR 近 5 場的對手全部超過 109.5（120、111、119、116、110）。"],
+            ["", "TOR 近 5 場 DRTG 119.1（第 25）。"]
+          ],
+          counter: "TOR 最近 5 個主場只有 2 場讓對手超過 109.5（103、116、100、105、111）。SAS 背靠背，TOR 整季節奏第 25。",
+          en: {
+            pick: "SAS Over 109.5",
+            reasons: [
+              ["", "SAS topped 109.5 in 8 of its last 10 games."],
+              ["", "All of TOR's last 5 opponents topped 109.5 (120, 111, 119, 116, 110)."],
+              ["", "TOR's defensive rating over the last 5 is 119.1 (25th)."]
+            ],
+            counter: "In TOR's last 5 home games, only 2 opponents topped 109.5 (103, 116, 100, 105, 111). SAS is on a back-to-back, and TOR's pace this season is 25th."
+          }
+        },
+        "NYK@NOP": {
+          pick: "NYK 小 114.5",
+          odds: "1.85",
+          reasons: [
+            ["", "NYK 近 10 場有 8 場沒超過 114.5。"],
+            ["", "NYK 近 5 場全部沒超過（103、112、114、98、113）。"],
+            ["", "NYK 整季場均 109.3 分（第 25），節奏 95.4（第 28）。"]
+          ],
+          counter: "NOP 最近 5 個主場有 4 場讓對手超過 114.5（94、122、123、129、120），整季失 120.0 分（第 29）。",
+          en: {
+            pick: "NYK Under 114.5",
+            reasons: [
+              ["", "NYK didn't top 114.5 in 8 of its last 10 games."],
+              ["", "NYK didn't top it in any of its last 5 (103, 112, 114, 98, 113)."],
+              ["", "NYK averages 109.3 this season (25th) with a 95.4 pace (28th)."]
+            ],
+            counter: "In NOP's last 5 home games, 4 opponents topped 114.5 (94, 122, 123, 129, 120), and NOP allows 120.0 per game this season (29th)."
+          }
+        },
+        "LAL@MIN": {
+          pick: "MIN 小 113.5",
+          odds: "1.85",
+          reasons: [
+            ["", "LAL 近 10 場有 8 場把對手壓在 113.5 以下。"],
+            ["", "LAL 近 10 場失 107.0 分（第 6），DRTG 110.0（第 4）。"],
+            ["", "MIN 最近 5 個主場有 4 場沒超過 113.5（99、104、142、109、105）。"]
+          ],
+          counter: "MIN 近 5 場有 3 場超過 113.5（124、105、106、131、119），近 10 場場均 117.8 分，聯盟第 1。",
+          en: {
+            pick: "MIN Under 113.5",
+            reasons: [
+              ["", "LAL held the opponent under 113.5 in 8 of its last 10 games."],
+              ["", "LAL has allowed 107.0 per game over the last 10 (6th) with a 110.0 defensive rating (4th)."],
+              ["", "MIN didn't top 113.5 in 4 of its last 5 home games (99, 104, 142, 109, 105)."]
+            ],
+            counter: "MIN topped 113.5 in 3 of its last 5 games (124, 105, 106, 131, 119), and averages 117.8 over the last 10, 1st in the league."
+          }
+        }
+      }
     }
   }
 };
