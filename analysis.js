@@ -1972,6 +1972,48 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-18": {
+      games: {
+        "POR@IND": {
+          pick: "IND 大 112.5",
+          odds: "1.84",
+          reasons: [
+            ["", "IND 最近 5 個主場有 4 場超過 112.5（125、87、138、122、129）。"],
+            ["", "IND 近 10 場場均得 117.0 分，聯盟第 2。"],
+            ["", "POR 近 5 場場均失 116.2 分，聯盟第 24。"]
+          ],
+          counter: "POR 最近 10 場只有 4 場讓對手超過 112.5，本季場均失 110.9 分，聯盟第 11。",
+          en: {
+            pick: "IND Over 112.5",
+            reasons: [
+              ["", "IND topped 112.5 in 4 of its last 5 home games (125, 87, 138, 122, 129)."],
+              ["", "IND averages 117.0 over the last 10, 2nd in the league."],
+              ["", "POR allowed 116.2 per game over the last 5 (24th)."]
+            ],
+            counter: "Only 4 of POR's last 10 opponents topped 112.5, and POR allows 110.9 per game this season (11th)."
+          }
+        },
+        "ATL@DEN": {
+          pick: "小 233.5",
+          odds: "1.93",
+          reasons: [
+            ["", "DEN 最近 10 場有 7 場總分沒超過 233.5，最近 5 個主場有 4 場沒超過（222、206、257、221、217）。"],
+            ["", "ATL 最近 10 場有 7 場總分沒超過 233.5。"],
+            ["", "ATL 近 10 場場均失 106.7 分，聯盟第 6。"]
+          ],
+          counter: "DEN 近 10 場場均失 119.9 分，聯盟第 29；近 10 場 PACE 99.5，聯盟第 2。",
+          en: {
+            pick: "Total Under 233.5",
+            reasons: [
+              ["", "7 of DEN's last 10 games didn't top a total of 233.5, and neither did 4 of its last 5 home games (222, 206, 257, 221, 217)."],
+              ["", "7 of ATL's last 10 games didn't top a total of 233.5."],
+              ["", "ATL has allowed 106.7 per game over the last 10 (6th)."]
+            ],
+            counter: "DEN allowed 119.9 per game over the last 10 (29th), and its pace over that span is 99.5 (2nd)."
+          }
+        }
+      }
     }
   }
 };
