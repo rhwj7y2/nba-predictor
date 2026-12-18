@@ -2014,6 +2014,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-19": {
+      games: {
+        "OKC@CHA": {
+          pick: "CHA 大 103.5",
+          odds: "1.81",
+          reasons: [
+            ["", "OKC 近 10 場有 8 場讓對手超過 103.5。"],
+            ["", "CHA 最近 5 個主場有 4 場超過 103.5（116、115、103、110、109）。"],
+            ["", "CHA 近 10 場有 7 場超過 103.5。"]
+          ],
+          counter: "CHA 本季場均 103.0 分、PACE 93.7，都是聯盟第 30。反向是慢節奏的大分，過去 1 勝 5 敗（樣本小）。",
+          en: {
+            pick: "CHA Over 103.5",
+            reasons: [
+              ["", "8 of OKC's last 10 games let the opponent top 103.5."],
+              ["", "CHA topped 103.5 in 4 of its last 5 home games (116, 115, 103, 110, 109)."],
+              ["", "CHA topped 103.5 in 7 of its last 10 games."]
+            ],
+            counter: "CHA averages 103.0 points this season with a 93.7 pace, both 30th in the league. The counter case is a slow-paced over, which we've gone 1-5 on in the past (small sample)."
+          }
+        },
+        "GSW@TOR": {
+          pick: "TOR 大 111.5",
+          odds: "1.84",
+          reasons: [
+            ["", "GSW 最近 5 個客場有 4 場讓對手超過 111.5（116、119、106、135、129）。"],
+            ["", "GSW 近 5 場場均失 121.2 分，聯盟第 28。"],
+            ["", "TOR 近 10 場 ORTG 117.1，聯盟第 9。"]
+          ],
+          counter: "TOR 近 5 場只有 2 場超過 111.5（117、130、110、99、93）。",
+          en: {
+            pick: "TOR Over 111.5",
+            reasons: [
+              ["", "4 of GSW's last 5 road games let the opponent top 111.5 (116, 119, 106, 135, 129)."],
+              ["", "GSW allowed 121.2 per game over the last 5, 28th in the league."],
+              ["", "TOR's offensive rating over the last 10 is 117.1, 9th in the league."]
+            ],
+            counter: "TOR topped 111.5 in only 2 of its last 5 games (117, 130, 110, 99, 93)."
+          }
+        },
+        "HOU@MEM": {
+          pick: "HOU 小 113.5",
+          odds: "1.83",
+          reasons: [
+            ["", "MEM 近 10 場有 9 場讓對手沒超過 113.5。"],
+            ["", "MEM 最近 5 個主場有 4 場讓對手沒超過 113.5（103、109、103、129、106）。"],
+            ["", "MEM 近 5 場 DRTG 110.0，聯盟第 3。"]
+          ],
+          counter: "HOU 近 10 場有 7 場超過 113.5，近 10 場場均得 117.6 分，聯盟第 1。",
+          en: {
+            pick: "HOU Under 113.5",
+            reasons: [
+              ["", "MEM held its opponent to 113.5 or less in 9 of its last 10 games."],
+              ["", "MEM held its opponent to 113.5 or less in 4 of its last 5 home games (103, 109, 103, 129, 106)."],
+              ["", "MEM's defensive rating over the last 5 is 110.0, 3rd in the league."]
+            ],
+            counter: "HOU topped 113.5 in 7 of its last 10 games, and averages 117.6 over the last 10, 1st in the league."
+          }
+        },
+        "SAC@NOP": {
+          pick: "NOP 小 120.5",
+          odds: "1.80",
+          reasons: [
+            ["", "NOP 近 10 場有 8 場沒超過 120.5。"],
+            ["", "SAC 近 10 場有 7 場讓對手沒超過 120.5。"],
+            ["", "NOP 本季 ORTG 112.5，聯盟第 24。"]
+          ],
+          counter: "SAC 本季 DRTG 119.4，聯盟第 28；近 10 場場均失 114.9 分，聯盟第 25。",
+          en: {
+            pick: "NOP Under 120.5",
+            reasons: [
+              ["", "NOP didn't top 120.5 in 8 of its last 10 games."],
+              ["", "SAC held its opponent to 120.5 or less in 7 of its last 10 games."],
+              ["", "NOP's offensive rating this season is 112.5, 24th in the league."]
+            ],
+            counter: "SAC's defensive rating this season is 119.4 (28th), and it allowed 114.9 per game over the last 10 (25th)."
+          }
+        },
+        "CHI@SAS": {
+          pick: "SAS 小 118.5",
+          odds: "1.80",
+          reasons: [
+            ["", "CHI 近 10 場有 9 場讓對手沒超過 118.5。"],
+            ["", "CHI 最近 5 個客場有 4 場讓對手沒超過 118.5（106、126、107、105、101）。"],
+            ["", "SAS 近 5 場有 4 場沒超過 118.5（129、109、111、117、106）。"]
+          ],
+          counter: "SAS 本季場均得 116.8 分，聯盟第 4。",
+          en: {
+            pick: "SAS Under 118.5",
+            reasons: [
+              ["", "CHI held its opponent to 118.5 or less in 9 of its last 10 games."],
+              ["", "CHI held its opponent to 118.5 or less in 4 of its last 5 road games (106, 126, 107, 105, 101)."],
+              ["", "SAS didn't top 118.5 in 4 of its last 5 games (129, 109, 111, 117, 106)."]
+            ],
+            counter: "SAS averages 116.8 this season, 4th in the league."
+          }
+        }
+      }
     }
   }
 };
