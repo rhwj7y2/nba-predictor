@@ -264,6 +264,7 @@
     "還沒有已完賽的比賽": "No finished games yet",
     "籃板": "Rebounds",
     "出賽": "GP",
+    "轉隊球員的數據是本季各隊合計": "Traded players show their combined totals for this season",
     "上場": "Min",
     // 傷病
     "預計回歸": "Expected back",

@@ -946,9 +946,33 @@
     }, function () { /* 抓不到就沒有註記，卡片照常 */ });
   }
 
-  function rotationOf(k) {
+  // ESPN 現在的球隊名單（打開頁面時即時抓，10 分鐘內重用）：球員交易、被裁掉之後，馬上照新名單顯示，不用等資料更新
+  var ESPN_ROSTER = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/";
+  var ESPN_CODE = { GSW: "gs", NOP: "no", NYK: "ny", SAS: "sa", UTA: "utah", WAS: "wsh" };  // ESPN 的寫法和網站不同的幾隊
+  var rosterCache = {}, rosters = {};  // rosters[網站縮寫] = 這隊現在的球員編號（抓到才有）
+  function loadRoster(abbr) {
+    var c = rosterCache[abbr];
+    if (c && Date.now() - c.t < 600000) return c.p;
+    var p = fetch(ESPN_ROSTER + (ESPN_CODE[abbr] || abbr.toLowerCase()) + "/roster").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (j) {
+      var ids = (j.athletes || []).map(function (a) { return String(a.id); });
+      if (ids.length < 8) throw new Error("roster");  // 名單少得不合理：當作沒抓到
+      rosters[abbr] = ids;
+    });
+    rosterCache[abbr] = { t: Date.now(), p: p };
+    p["catch"](function () { delete rosterCache[abbr]; });  // 抓失敗下次再試
+    return p;
+  }
+
+  function rotationOf(k, abbr) {
     var TR = window.NBA_PLAYER_TIERS && window.NBA_PLAYER_TIERS.teams;
-    return ((TR && TR[k]) || []).filter(function (p) { return p.mn > ROTATION_MIN; });  // 場均上場超過 12 分鐘（打過幾場都算）
+    if (!TR) return [];
+    var list = TR[k] || [];  // 名單還沒抓到（或抓不到）時：照資料檔裡在這隊出賽過的人
+    if (abbr && rosters[abbr]) list = rosters[abbr].map(playerStat).filter(Boolean)  // 抓到了：照現在的名單，轉來的人用本季合計
+      .sort(function (x, y) { return y.pts - x.pts || x.n.localeCompare(y.n); });
+    return list.filter(function (p) { return p.mn > ROTATION_MIN; });  // 場均上場超過 12 分鐘（打過幾場都算）
   }
 
   function rotationRow(p, color) {
@@ -964,14 +988,14 @@
 
   function drawPlayers() {
     var c = playersCtx, side = playersSide, t = side === "a" ? c.a : c.h, color = side === "a" ? c.aColor : c.hColor;
-    var list = rotationOf(side === "a" ? c.aKey : c.hKey);
+    var list = rotationOf(side === "a" ? c.aKey : c.hKey, t.abbr);
     var seg = '<div class="seg rc-seg" role="group" aria-label="選擇球隊">' + ["a", "h"].map(function (x) {
       return '<button type="button" class="seg-btn" data-pl="' + x + '" aria-pressed="' + (side === x ? "true" : "false") + '">' + (x === "a" ? c.a : c.h).zh + "</button>";
     }).join("") + "</div>";
     var body = list.length
       ? '<p class="rc-sum" style="color:' + color + '">' + t.zh + " 輪替陣容 " + list.length + " 人</p>" + list.map(function (p) { return rotationRow(p, color); }).join("")
       : '<p class="rc-sum">' + t.zh + " 目前沒有符合條件的球員</p>";
-    $("players-card").innerHTML = foldHtml("players", "本季輪替陣容球員", seg + body + '<p class="pl-note">只記錄場均上場時間 &gt; ' + ROTATION_MIN + " 分鐘的球員</p>");
+    $("players-card").innerHTML = foldHtml("players", "本季輪替陣容球員", seg + body + '<p class="pl-note">只記錄場均上場時間 &gt; ' + ROTATION_MIN + " 分鐘的球員</p>" + '<p class="pl-note">轉隊球員的數據是本季各隊合計</p>');
   }
 
   function renderPlayers(aKey, hKey, a, h, aColor, hColor) {
@@ -983,6 +1007,10 @@
     drawPlayers();
     card.hidden = false;
     loadPlayersInj();  // 傷病註記要等 ESPN 回來才有，回來後重畫一次
+    var ctx = playersCtx;
+    [a.abbr, h.abbr].forEach(function (abbr) {  // 現在的名單回來後重畫一次
+      loadRoster(abbr).then(function () { if (playersCtx === ctx) drawPlayers(); }, function () { /* 抓不到就照資料檔 */ });
+    });
   }
 
   // ---------- 最近戰績（還沒開賽的比賽頁；放在本季輪替陣容球員下面，預設收起；可以選看 5～10 場） ----------
@@ -1148,14 +1176,16 @@
 
   var SEASON_END_US = "2027-04-12";  // 2026-27 例行賽結束後的第一天（美國日期）；預計回歸日不早於這天就算整季報銷
 
-  // 球員本季場均數據（data/player_tiers.js，ESPN 球員編號 -> {gp, mn, pts, reb, ast, pm}）；傷病名單每位球員名字下面顯示
+  // 球員本季場均數據（data/player_tiers.js，ESPN 球員編號 -> {gp, mn, pts, reb, ast, pm}）；傷病名單每位球員名字下面顯示、輪替陣容也用。
+  // 轉隊球員用 traded 裡的整季合計；資料檔還沒有 traded 時（舊版）先用出賽場數比較多的那一隊
   var PSTAT = null;
   function playerStat(pid) {
     var tr = window.NBA_PLAYER_TIERS;
     if (!tr) return null;
     if (!PSTAT) {
       PSTAT = {};
-      Object.keys(tr.teams).forEach(function (t) { tr.teams[t].forEach(function (p) { PSTAT[p.id] = p; }); });
+      Object.keys(tr.teams).forEach(function (t) { tr.teams[t].forEach(function (p) { if (!PSTAT[p.id] || p.gp > PSTAT[p.id].gp) PSTAT[p.id] = p; }); });
+      Object.keys(tr.traded || {}).forEach(function (id) { PSTAT[id] = tr.traded[id]; });
     }
     return PSTAT[pid] || null;
   }

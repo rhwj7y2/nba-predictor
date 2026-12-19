@@ -458,9 +458,25 @@ def build_player_tiers(conn, games):
                          "ast": round(p["ast"] / p["gp"], 1), "pm": round(p["pm"] / p["gp"], 1), "fg": pct(p["fgm"], p["fga"]), "tp": pct(p["tpm"], p["tpa"]),
                          "t": tier_of(pts), **({"small": 1} if p["gp"] < need else {})})
         teams[team] = rows
+    # 轉隊球員：替兩隊以上打過的人，另外把本季各隊的數字加總成一筆（網頁依 ESPN 現在的名單顯示時用）。
+    # 只多給網頁一份資料，上面的 teams（傷病扣分用的就是它）不變
+    stints = defaultdict(list)
+    for team in TEAMS:
+        for p in tot[team].values():
+            stints[p["id"]].append(p)
+    traded = {}
+    for pid, ps in stints.items():
+        if len(ps) < 2:
+            continue
+        s = {k: sum(p[k] for p in ps) for k in ("gp", "min", "pts", "reb", "ast", "pm", "fgm", "fga", "tpm", "tpa", "noshot")}
+        pct = lambda m, a: round(m / a * 100, 1) if a and not s["noshot"] else None
+        pts = round(s["pts"] / s["gp"], 1)
+        traded[pid] = {"id": pid, "n": ps[0]["n"], "gp": s["gp"], "mn": round(s["min"] / s["gp"], 1), "pts": pts, "reb": round(s["reb"] / s["gp"], 1),
+                       "ast": round(s["ast"] / s["gp"], 1), "pm": round(s["pm"] / s["gp"], 1), "fg": pct(s["fgm"], s["fga"]), "tp": pct(s["tpm"], s["tpa"]),
+                       "t": tier_of(pts)}
     return {"asOf": games[-1][0].strftime("%Y-%m-%d"),
             "tiers": [{"t": i, "name": name, "min": low} for i, (low, name) in enumerate(PLAYER_TIERS, start=1)],
-            "teams": teams}
+            "teams": teams, "traded": traded}
 
 
 def build_schedule(conn):
