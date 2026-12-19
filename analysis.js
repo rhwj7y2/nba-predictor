@@ -2113,6 +2113,86 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-20": {
+      games: {
+        "POR@CHA": {
+          pick: "大 211.5",
+          odds: "1.93",
+          reasons: [
+            ["", "POR 近 10 場有 7 場總分超過 211.5。"],
+            ["", "CHA 近 10 場 ORTG 119.1，聯盟第 3。"],
+            ["", "POR 近 10 場 PACE 98.8，聯盟第 7。"]
+          ],
+          counter: "CHA 本季 PACE 93.5、近 10 場 PACE 91.1，都是聯盟第 30。反向是慢節奏的大分，過去 1 勝 5 敗（樣本小）。",
+          en: {
+            pick: "Total Over 211.5",
+            reasons: [
+              ["", "7 of POR's last 10 games had a total over 211.5."],
+              ["", "CHA's offensive rating over the last 10 is 119.1, 3rd in the league."],
+              ["", "POR's pace over the last 10 is 98.8, 7th in the league."]
+            ],
+            counter: "CHA's pace is 93.5 this season and 91.1 over the last 10, both 30th in the league. The counter case is a slow-paced over, which we've gone 1-5 on in the past (small sample)."
+          }
+        },
+        "ORL@ATL": {
+          pick: "ATL 小 110.5",
+          odds: "1.78",
+          reasons: [
+            ["", "ORL 近 10 場有 9 場讓對手沒超過 110.5。"],
+            ["", "ORL 近 10 場場均失 103.1 分，聯盟第 1；近 10 場 DRTG 110.0，聯盟第 3。"],
+            ["", "ATL 近 10 場 ORTG 111.7，聯盟第 25。"]
+          ],
+          counter: "ATL 本季 PACE 100.7，聯盟第 2；ATL 近 10 場有 4 場超過 110.5（132、119、121、122）。",
+          en: {
+            pick: "ATL Under 110.5",
+            reasons: [
+              ["", "ORL held its opponent to 110.5 or less in 9 of its last 10 games."],
+              ["", "ORL allowed 103.1 per game over the last 10, 1st in the league, with a 110.0 defensive rating (3rd)."],
+              ["", "ATL's offensive rating over the last 10 is 111.7, 25th in the league."]
+            ],
+            counter: "ATL's pace this season is 100.7, 2nd in the league; ATL topped 110.5 in 4 of its last 10 games (132, 119, 121, 122)."
+          }
+        },
+        "CHI@DAL": {
+          pick: "小 227.5",
+          odds: "1.93",
+          reasons: [
+            ["", "CHI 近 10 場有 8 場總分沒超過 227.5。"],
+            ["", "DAL 近 10 場有 7 場總分沒超過 227.5，最近 5 個主場有 4 場沒超過（226、200、251、224、223）。"],
+            ["", "CHI 近 5 場 DRTG 109.0，聯盟第 3。"]
+          ],
+          counter: "DAL 近 5 場 ORTG 126.8，聯盟第 1；CHI 本季 PACE 100.3，聯盟第 3。",
+          en: {
+            pick: "Total Under 227.5",
+            reasons: [
+              ["", "8 of CHI's last 10 games didn't top a total of 227.5."],
+              ["", "7 of DAL's last 10 games didn't top a total of 227.5, and neither did 4 of its last 5 home games (226, 200, 251, 224, 223)."],
+              ["", "CHI's defensive rating over the last 5 is 109.0, 3rd in the league."]
+            ],
+            counter: "DAL's offensive rating over the last 5 is 126.8, 1st in the league; CHI's pace this season is 100.3, 3rd."
+          }
+        },
+        "LAL@DEN": {
+          pick: "DEN 小 119.5",
+          odds: "1.82",
+          reasons: [
+            ["", "DEN 近 10 場有 7 場沒超過 119.5。"],
+            ["", "LAL 近 10 場有 8 場讓對手沒超過 119.5。"],
+            ["", "DEN 近 10 場 ORTG 113.3，聯盟第 21。"]
+          ],
+          counter: "DEN 近 5 場場均得 120.8 分，聯盟第 3。",
+          en: {
+            pick: "DEN Under 119.5",
+            reasons: [
+              ["", "DEN didn't top 119.5 in 7 of its last 10 games."],
+              ["", "LAL held its opponent to 119.5 or less in 8 of its last 10 games."],
+              ["", "DEN's offensive rating over the last 10 is 113.3, 21st in the league."]
+            ],
+            counter: "DEN averages 120.8 over the last 5, 3rd in the league."
+          }
+        }
+      }
     }
   }
 };
