@@ -720,12 +720,15 @@ def apply_injury_adj(conn, schedule, tiers, backfill_games=None):
         d = (datetime.strptime(game_et, "%Y-%m-%d") - datetime.strptime(ret, "%Y-%m-%d")).days
         return 0 <= d <= 1
 
+    # 缺陣球員的數據到全聯盟裡找（轉隊的用本季各隊合計）：剛轉隊、還沒替新球隊出賽的人也扣得到分。沒轉隊的人和原本一樣
+    season = {p["id"]: p for rows in tiers["teams"].values() for p in rows}
+    season.update(tiers.get("traded", {}))
+
     def deductions(team_name, game_et=None):
         """這隊現在被扣的 [(球員, 扣分)]：名單裡標 Out、本季出賽 >= INJURY_MIN_GP 場、等級有扣分的人；game_et = 這場的美國日期，預計這場回歸的不扣（見 back_for）。"""
-        mine = {p["id"]: p for p in tiers["teams"].get(team_name, [])}
         out = []
         for r in snap["teams"].get(team_name, []):
-            p = mine.get(r["id"])
+            p = season.get(r["id"])
             if r["s"] != "Out" or not p or p["gp"] < INJURY_MIN_GP or back_for(r.get("r"), game_et):
                 continue
             d = INJURY_DEDUCT.get(p["t"], 0.0)
