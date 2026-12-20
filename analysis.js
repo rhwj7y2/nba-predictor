@@ -2193,6 +2193,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-21": {
+      games: {
+        "HOU@TOR": {
+          pick: "TOR 大 107.5",
+          odds: "1.84",
+          reasons: [
+            ["", "TOR 近 10 場有 8 場超過 107.5。"],
+            ["", "TOR 最近 5 個主場有 4 場超過 107.5（124、118、117、93、115）。"],
+            ["", "TOR 近 10 場 ORTG 118.1，聯盟第 6。"]
+          ],
+          counter: "HOU 近 10 場 DRTG 111.2，聯盟第 6；TOR 近 5 場場均得 109.4 分，聯盟第 23。",
+          en: {
+            pick: "TOR Over 107.5",
+            reasons: [
+              ["", "TOR topped 107.5 in 8 of its last 10 games."],
+              ["", "TOR topped 107.5 in 4 of its last 5 home games (124, 118, 117, 93, 115)."],
+              ["", "TOR's offensive rating over the last 10 is 118.1, 6th in the league."]
+            ],
+            counter: "HOU's defensive rating over the last 10 is 111.2 (6th), and TOR averages only 109.4 over the last 5 (23rd)."
+          }
+        },
+        "OKC@ATL": {
+          pick: "OKC 小 113.5",
+          odds: "1.86",
+          reasons: [
+            ["", "OKC 近 10 場有 7 場沒超過 113.5。"],
+            ["", "ATL 最近 5 個主場有 4 場讓對手沒超過 113.5（97、127、98、111、91）。"],
+            ["", "ATL 近 10 場 DRTG 110.8，聯盟第 5。"]
+          ],
+          counter: "OKC 近 5 場 ORTG 120.8，聯盟第 6；ATL 本季 PACE 100.3，聯盟第 2。",
+          en: {
+            pick: "OKC Under 113.5",
+            reasons: [
+              ["", "OKC didn't top 113.5 in 7 of its last 10 games."],
+              ["", "ATL held its opponent to 113.5 or less in 4 of its last 5 home games (97, 127, 98, 111, 91)."],
+              ["", "ATL's defensive rating over the last 10 is 110.8, 5th in the league."]
+            ],
+            counter: "OKC's offensive rating over the last 5 is 120.8 (6th), and ATL's pace this season is 100.3 (2nd)."
+          }
+        },
+        "SAS@NOP": {
+          pick: "NOP 大 107.5",
+          odds: "1.83",
+          reasons: [
+            ["", "NOP 最近 5 個主場全部超過 107.5（119、123、119、113、112）。"],
+            ["", "NOP 近 10 場有 8 場超過 107.5。"],
+            ["", "NOP 本季 PACE 99.6，聯盟第 6。"]
+          ],
+          counter: "SAS 近 10 場 DRTG 108.7，聯盟第 1；近 5 場場均失 102.8 分，聯盟第 2。",
+          en: {
+            pick: "NOP Over 107.5",
+            reasons: [
+              ["", "NOP topped 107.5 in each of its last 5 home games (119, 123, 119, 113, 112)."],
+              ["", "NOP topped 107.5 in 8 of its last 10 games."],
+              ["", "NOP's pace this season is 99.6, 6th in the league."]
+            ],
+            counter: "SAS's defensive rating over the last 10 is 108.7 (1st), and it allowed 102.8 per game over the last 5 (2nd)."
+          }
+        },
+        "GSW@MIL": {
+          pick: "MIL 大 113.5",
+          odds: "1.80",
+          reasons: [
+            ["", "GSW 近 10 場有 7 場讓對手超過 113.5。"],
+            ["", "MIL 最近 5 個主場有 4 場超過 113.5（119、132、114、119、113）。"],
+            ["", "GSW 近 5 場 DRTG 122.6，聯盟第 26。"]
+          ],
+          counter: "MIL 近 10 場只有 4 場超過 113.5，近 10 場 ORTG 113.5，聯盟第 21。",
+          en: {
+            pick: "MIL Over 113.5",
+            reasons: [
+              ["", "7 of GSW's last 10 opponents topped 113.5."],
+              ["", "MIL topped 113.5 in 4 of its last 5 home games (119, 132, 114, 119, 113)."],
+              ["", "GSW's defensive rating over the last 5 is 122.6, 26th in the league."]
+            ],
+            counter: "MIL topped 113.5 in only 4 of its last 10 games, and its offensive rating over that span is 113.5 (21st)."
+          }
+        },
+        "DET@BOS": {
+          pick: "DET 大 102.5",
+          odds: "1.81",
+          reasons: [
+            ["", "DET 近 10 場有 8 場超過 102.5。"],
+            ["", "DET 最近 5 個客場有 4 場超過 102.5（122、97、104、110、108）。"],
+            ["", "BOS 近 10 場有 6 場讓對手超過 102.5。"]
+          ],
+          counter: "BOS 本季場均失 104.1 分，聯盟第 1；DET 近 10 場場均得 107.6 分，聯盟第 25。",
+          en: {
+            pick: "DET Over 102.5",
+            reasons: [
+              ["", "DET topped 102.5 in 8 of its last 10 games."],
+              ["", "DET topped 102.5 in 4 of its last 5 road games (122, 97, 104, 110, 108)."],
+              ["", "6 of BOS's last 10 opponents topped 102.5."]
+            ],
+            counter: "BOS allows 104.1 per game this season, 1st in the league, and DET averages only 107.6 over the last 10 (25th)."
+          }
+        }
+      }
     }
   }
 };
