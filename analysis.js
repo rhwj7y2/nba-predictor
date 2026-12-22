@@ -2292,6 +2292,67 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-23": {
+      games: {
+        "TOR@WAS": {
+          pick: "TOR +1.5",
+          odds: "1.881",
+          reasons: [
+            ["", "WAS 近 10 場有 7 場輸 2 分以上。"],
+            ["", "WAS 近 10 場 ORTG 109.7，聯盟第 26。"],
+            ["", "WAS 本季 DRTG 117.4，聯盟第 24。"]
+          ],
+          counter: "TOR 最近 5 個客場 1 勝 4 敗，4 場都輸 5 分以上（−5、−11、−6、−11）。",
+          en: {
+            pick: "TOR +1.5",
+            reasons: [
+              ["", "WAS lost by 2 or more in 7 of its last 10 games."],
+              ["", "WAS's offensive rating over the last 10 is 109.7, 26th in the league."],
+              ["", "WAS's defensive rating this season is 117.4, 24th in the league."]
+            ],
+            counter: "TOR is 1-4 in its last 5 road games, and all 4 losses were by 5 or more (−5, −11, −6, −11)."
+          }
+        },
+        "DET@OKC": {
+          pick: "OKC 大 109.5",
+          odds: "1.833",
+          reasons: [
+            ["", "OKC 近 10 場有 7 場超過 109.5。"],
+            ["", "OKC 最近 5 個主場有 4 場超過 109.5（106、111、113、116、113）。"],
+            ["", "DET 近 5 場 DRTG 121.0，聯盟第 26。"]
+          ],
+          counter: "DET 本季 DRTG 110.8，聯盟第 4；DET 近 10 場只有 4 場讓對手超過 109.5。",
+          en: {
+            pick: "OKC Over 109.5",
+            reasons: [
+              ["", "OKC topped 109.5 in 7 of its last 10 games."],
+              ["", "OKC topped 109.5 in 4 of its last 5 home games (106, 111, 113, 116, 113)."],
+              ["", "DET's defensive rating over the last 5 is 121.0, 26th in the league."]
+            ],
+            counter: "DET's defensive rating this season is 110.8 (4th), and only 4 of its last 10 opponents topped 109.5."
+          }
+        },
+        "DAL@GSW": {
+          pick: "DAL +3.5",
+          odds: "1.889",
+          reasons: [
+            ["", "DAL 最近 5 個客場都沒有輸超過 3 分（2、19、4、6、−3）。"],
+            ["", "GSW 最近 5 個主場只有 2 場贏 4 分以上（1、19、2、−4、25）。"],
+            ["", "DAL 近 5 場 ORTG 127.9，聯盟第 1。"]
+          ],
+          counter: "GSW 本季主場 10 勝 2 敗。",
+          en: {
+            pick: "DAL +3.5",
+            reasons: [
+              ["", "DAL didn't lose by more than 3 in any of its last 5 road games (2, 19, 4, 6, −3)."],
+              ["", "GSW won by 4 or more in only 2 of its last 5 home games (1, 19, 2, −4, 25)."],
+              ["", "DAL's offensive rating over the last 5 is 127.9, 1st in the league."]
+            ],
+            counter: "GSW is 10-2 at home this season."
+          }
+        }
+      }
     }
   }
 };
