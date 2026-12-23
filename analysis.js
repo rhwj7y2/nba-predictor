@@ -2353,6 +2353,105 @@ window.NBA_ANALYSIS = {
           }
         }
       }
+    },
+    "2026-12-24": {
+      games: {
+        "HOU@PHI": {
+          pick: "HOU -5.5",
+          odds: "1.93",
+          reasons: [
+            ["", "PHI 近 5 場有 4 場輸 6 分以上（輸 17、18、32、11 分）。"],
+            ["", "PHI 近 10 場 ORTG 108.4，聯盟第 27；HOU 近 10 場 DRTG 111.4，聯盟第 5。"],
+            ["", "HOU 本季 ORTG 121.7，聯盟第 1；PHI 近 5 場 DRTG 123.7，聯盟第 28。"]
+          ],
+          counter: "HOU 最近 5 個客場只有 2 場贏 6 分以上，另外 3 場都輸；PHI 本季主場 11 勝 5 敗。",
+          en: {
+            pick: "HOU -5.5",
+            reasons: [
+              ["", "PHI lost by 6 or more in 4 of its last 5 games (by 17, 18, 32 and 11)."],
+              ["", "PHI's offensive rating over the last 10 is 108.4, 27th in the league; HOU's defensive rating over the last 10 is 111.4, 5th."],
+              ["", "HOU's offensive rating this season is 121.7, 1st in the league; PHI's defensive rating over the last 5 is 123.7, 28th."]
+            ],
+            counter: "HOU won by 6 or more in only 2 of its last 5 road games and lost the other 3; PHI is 11-5 at home this season."
+          }
+        },
+        "SAS@BKN": {
+          pick: "BKN +11.5",
+          odds: "1.935",
+          reasons: [
+            ["", "BKN 近 10 場沒有輸超過 10 分，這個盤 10 場都會過。"],
+            ["", "BKN 近 10 場 6 勝 4 敗，DRTG 111.5，聯盟第 6。"],
+            ["", "SAS 近 10 場只有 4 場贏 12 分以上。"]
+          ],
+          counter: "SAS 本季客場 13 勝 2 敗，最近 5 個客場有 3 場贏 12 分以上；BKN 本季主場 4 勝 10 敗。",
+          en: {
+            pick: "BKN +11.5",
+            reasons: [
+              ["", "BKN hasn't lost by more than 10 in its last 10 games, so this line would have covered in all 10."],
+              ["", "BKN is 6-4 over the last 10 with a 111.5 defensive rating, 6th in the league."],
+              ["", "SAS won by 12 or more in only 4 of its last 10 games."]
+            ],
+            counter: "SAS is 13-2 on the road this season and won by 12 or more in 3 of its last 5 road games; BKN is 4-10 at home."
+          }
+        },
+        "UTA@NYK": {
+          pick: "NYK 小 115.5",
+          odds: "1.84",
+          reasons: [
+            ["", "NYK 近 10 場有 9 場沒超過 115.5。"],
+            ["", "NYK 本季場均 109.0 分，近 5 場場均 106.0 分。"],
+            ["", "NYK 本季 PACE 95.3，聯盟第 29。"]
+          ],
+          counter: "UTA 近 5 場每場都失 119 分以上，近 5 場 DRTG 126.1，聯盟第 29。",
+          en: {
+            pick: "NYK Under 115.5",
+            reasons: [
+              ["", "NYK didn't top 115.5 in 9 of its last 10 games."],
+              ["", "NYK averages 109.0 points this season and 106.0 over the last 5."],
+              ["", "NYK's pace this season is 95.3, 29th in the league."]
+            ],
+            counter: "UTA allowed 119 or more in each of its last 5 games, with a 126.1 defensive rating in that span, 29th in the league."
+          }
+        },
+        "DEN@LAL": {
+          pick: "LAL 不讓分",
+          odds: "1.599",
+          reasons: [
+            ["", "LAL 本季 23 勝 6 敗，主場 10 勝 3 敗。"],
+            ["", "LAL 近 10 場 8 勝 2 敗，近 5 場全勝；DEN 近 10 場 4 勝 6 敗。"],
+            ["", "LAL 本季 ORTG 119.0，聯盟第 2；DEN 本季 DRTG 115.9，聯盟第 19。"]
+          ],
+          counter: "DEN 近 5 場 DRTG 109.1，聯盟第 2；DEN 本季客場 10 勝 6 敗。",
+          en: {
+            pick: "LAL Moneyline",
+            reasons: [
+              ["", "LAL is 23-6 this season, 10-3 at home."],
+              ["", "LAL is 8-2 over the last 10 and has won its last 5; DEN is 4-6 over the last 10."],
+              ["", "LAL's offensive rating this season is 119.0, 2nd in the league; DEN's defensive rating is 115.9, 19th."]
+            ],
+            counter: "DEN's defensive rating over the last 5 is 109.1, 2nd in the league; DEN is 10-6 on the road this season."
+          }
+        },
+        "GSW@LAC": {
+          pick: "GSW 大 115.5",
+          odds: "1.81",
+          reasons: [
+            ["", "GSW 近 10 場 ORTG 119.1，聯盟第 6，場均 117.4 分。"],
+            ["", "LAC 最近 5 個主場有 4 場失 116 分以上。"],
+            ["", "LAC 近 5 場 DRTG 118.0，聯盟第 21，場均失 119.0 分。"]
+          ],
+          counter: "GSW 本季場均只有 113.4 分，近 10 場有 4 場沒超過 115.5；LAC 近 10 場有 5 場失分不到 116。",
+          en: {
+            pick: "GSW Over 115.5",
+            reasons: [
+              ["", "GSW's offensive rating over the last 10 is 119.1, 6th in the league, averaging 117.4 points."],
+              ["", "LAC allowed 116 or more in 4 of its last 5 home games."],
+              ["", "LAC's defensive rating over the last 5 is 118.0, 21st in the league, allowing 119.0 per game."]
+            ],
+            counter: "GSW averages only 113.4 this season and didn't top 115.5 in 4 of its last 10; LAC allowed fewer than 116 in 5 of its last 10."
+          }
+        }
+      }
     }
   }
 };
